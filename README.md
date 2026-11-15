@@ -1,30 +1,37 @@
-# SDE1 Prep Checklist (installable app)
+# SDE1 Prep Checklist
 
-An offline-ready web app: the SDE1 checklist, Key problems, first-principles lessons,
-beginner Python solutions and quizzes.
+**Live app: [srivtx.github.io/sde1](https://srivtx.github.io/sde1/)**
 
-## Put it online with GitHub Pages (free, about 5 minutes)
+An installable study app for SDE1 (entry-level software engineer) interviews, built from
+interview reports from July to November 2026.
 
-1. Create a new public repository on GitHub, for example `sde1`.
-2. Upload every file in this folder (keep the `icons` folder as it is).
-3. In the repository, open **Settings > Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`, then **Save**.
-5. After a minute it is live at `https://srivtx.github.io/sde1/`.
+- **58 LeetCode problems in learning order**, grouped into 12 pattern blocks: hashing and prefix sums,
+  two pointers and sliding window, stacks and linked lists, binary search, trees, heaps and intervals,
+  graphs, design-a-data-structure, dynamic programming, and backtracking.
+- **20 Key problems.** Each one teaches a whole pattern, and its card lists the problems it unlocks.
+- **A Learn page for every problem**: a first-principles explanation, a beginner-friendly Python
+  solution (tested), time and space complexity, and a two-question quiz.
+- **Parallel tracks**: foundations, LLD builds, CS fundamentals, system design basics,
+  behavioral (STAR) stories, and interview readiness.
+- **Works offline** once installed. Your ticks are saved on your device.
 
 ## Install it
 
-- **Android (Chrome):** open the link, tap the menu, then **Install app** or **Add to Home screen**.
+- **Android (Chrome):** open the link, tap the menu, then **Install app**.
 - **iPhone (Safari):** open the link, tap **Share**, then **Add to Home Screen**.
 - **Laptop (Chrome or Edge):** click the install icon at the right end of the address bar.
 
-It works offline after the first visit.
-
 ## Updating
 
-Change any file, then edit `sw.js` and bump `VERSION` (for example `sde1-prep-v2`).
-Without that bump, installed copies keep showing the old version.
+Change any file, then bump `VERSION` in `sw.js` (for example `sde1-prep-v2`) so installed
+copies pick up the change.
 
-## Notes
+## Files
 
-- Your ticks are saved on each device separately (browser storage). They do not sync.
-- It needs HTTPS to install. GitHub Pages gives you that automatically.
+| File | What it is |
+|---|---|
+| `index.html` | The app: checklist and Learn views |
+| `learn-a.js`, `learn-b.js` | Lessons, solutions and quizzes |
+| `manifest.webmanifest` | App name, colours and icons for installing |
+| `sw.js` | Service worker for offline use |
+| `icons/` | App icons |
