@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>SDE1 Prep Checklist</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f7a5c">
+<meta name="description" content="SDE1 interview prep checklist with first-principles lessons, Python solutions and quizzes.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SDE1 Prep">
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one centered column, two views (Checklist, Learn) switched by tabs in a sticky header. */
+:root{
+  --bg:#f5f7f6; --surface:#ffffff; --fg:#17201d; --muted:#5d6b66; --line:#dce3e0;
+  --accent:#1f7a5c; --accent-soft:#e2f1ea; --hot:#b4471f; --hot-soft:#fbe9e1;
+  --key:#6a4bc4; --key-soft:#ece7fb; --done:#9aa8a3; --code-bg:#eef2f0; --comment:#6f8a80;
+  --good:#1f7a5c; --bad:#b4471f;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1513; --surface:#161e1b; --fg:#e4ebe8; --muted:#93a29c; --line:#26312d;
+  --accent:#5cc79e; --accent-soft:#183129; --hot:#f08a5d; --hot-soft:#3a2219;
+  --key:#b39cf5; --key-soft:#2a2240; --done:#5c6a65; --code-bg:#111916; --comment:#7d998e;
+  --good:#5cc79e; --bad:#f08a5d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1513; --surface:#161e1b; --fg:#e4ebe8; --muted:#93a29c; --line:#26312d;
+  --accent:#5cc79e; --accent-soft:#183129; --hot:#f08a5d; --hot-soft:#3a2219;
+  --key:#b39cf5; --key-soft:#2a2240; --done:#5c6a65; --code-bg:#111916; --comment:#7d998e;
+  --good:#5cc79e; --bad:#f08a5d; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:780px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+header h1{font-family:var(--display);font-size:clamp(26px,5vw,34px);margin:0 0 6px;text-wrap:balance;letter-spacing:-.01em}
+header p{margin:0;color:var(--muted);max-width:64ch}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:14px 0 12px;margin-top:18px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.tabs{display:flex;gap:4px;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--surface);align-self:flex-start}
+.tabs a{font:600 14px var(--body);padding:6px 16px;border-radius:7px;color:var(--muted);text-decoration:none}
+.tabs a[aria-current="page"]{background:var(--fg);color:var(--bg)}
+.prog{display:flex;align-items:center;gap:12px}
+.track{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--accent);transition:width .25s}
+.count{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{font:500 13px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:5px 12px;border-radius:99px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.habit{margin-top:22px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:14px;color:var(--muted)}
+.habit b{color:var(--fg)}
+h2.part{font-family:var(--display);font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:38px 0 4px}
+section{margin-top:22px}
+.sh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{font-family:var(--mono);font-size:13px;color:var(--accent)}
+.sh h3{font-family:var(--display);font-size:19px;margin:0;flex:1;min-width:0}
+.sc{font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.why{margin:2px 0 8px;color:var(--muted);font-size:14px}
+ul.items{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+ul.items li{border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+ul.items label{display:flex;align-items:center;gap:12px;padding:10px 2px;cursor:pointer;min-width:0;flex:1}
+input[type=checkbox]{appearance:none;width:18px;height:18px;flex:none;border:1.5px solid var(--muted);border-radius:5px;display:grid;place-content:center;cursor:pointer;margin:0}
+input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
+input[type=checkbox]:checked::after{content:"";width:9px;height:5px;border:2px solid var(--bg);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.lc{font-family:var(--mono);font-size:12px;color:var(--muted);width:3.4em;flex:none;font-variant-numeric:tabular-nums}
+.t{flex:1;min-width:0}
+.t a{color:inherit;text-decoration:none;border-bottom:1px solid transparent}
+.t a:hover{border-bottom-color:var(--accent)}
+.note{display:block;font-size:13px;color:var(--muted)}
+.chips{display:flex;gap:4px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+.chip{font:600 11px var(--body);padding:2px 7px;border-radius:99px;letter-spacing:.02em;white-space:nowrap}
+.chip.hot{background:var(--hot-soft);color:var(--hot)}
+.chip.prem{background:var(--accent-soft);color:var(--accent)}
+.chip.key{background:var(--key-soft);color:var(--key)}
+.learn-btn{font:600 12px var(--body);color:var(--accent);background:none;border:1px solid var(--line);border-radius:6px;padding:3px 9px;cursor:pointer;flex:none}
+li.done .t,li.done .lc{color:var(--done)}
+li.done .t a{text-decoration:line-through}
+
+/* Learn view */
+.learn-intro{margin-top:22px;color:var(--muted);font-size:14px;max-width:64ch}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.jump a{font:500 12px var(--mono);padding:3px 8px;border:1px solid var(--line);border-radius:6px;color:var(--muted);text-decoration:none;background:var(--surface)}
+.jump a:hover{color:var(--accent);border-color:var(--accent)}
+article.card{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;scroll-margin-top:150px}
+article.card.is-key{border-color:var(--key)}
+.ch{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ch h4{font-family:var(--display);font-size:18px;margin:0;flex:1;min-width:0}
+.ch .lc{width:auto}
+.unlocks{margin:8px 0 0;font-size:13px;color:var(--key)}
+.unlocks b{font-weight:600}
+.label{font:600 11px var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:16px 0 6px}
+.idea p{margin:0 0 8px;max-width:68ch}
+details{margin-top:14px;border:1px solid var(--line);border-radius:8px}
+summary{cursor:pointer;padding:9px 12px;font:600 13px var(--body);color:var(--accent)}
+pre{margin:0;padding:12px 14px;background:var(--code-bg);overflow-x:auto;font:13px/1.55 var(--mono);border-top:1px solid var(--line);border-radius:0 0 8px 8px}
+pre .cm{color:var(--comment)}
+.cx{padding:8px 12px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+.quiz{margin-top:6px;display:flex;flex-direction:column;gap:14px}
+.q p{margin:0 0 6px;font-weight:500}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts button{text-align:left;font:14px var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
+.opts button.right{border-color:var(--good);color:var(--good);font-weight:600}
+.opts button.wrong{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.opts button:disabled{cursor:default}
+.fb{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.fb b{color:var(--fg)}
+.back{display:inline-block;margin-top:12px;font:600 12px var(--body);color:var(--muted);background:none;border:0;padding:0;cursor:pointer}
+footer{margin-top:40px;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+<style>*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <h1>SDE1 Prep Checklist</h1>
+    <p>From the July to November 2026 interview research, in learning order. <span class="chip key">Key</span> problems teach a whole pattern, so solve them first and the rest of the block gets easy. <span class="chip hot">Hot</span> problems showed up most in recent reports.</p>
+  </header>
+
+  <div class="bar">
+    <nav class="tabs" aria-label="Views">
+      <a href="#checklist" id="tab-checklist" aria-current="page">Checklist</a>
+      <a href="#learn" id="tab-learn">Learn</a>
+    </nav>
+    <div class="prog"><div class="track"><div class="fill" id="fill"></div></div><span class="count" id="count">0 / 0</span></div>
+    <div class="filters" id="filters" role="group" aria-label="Filter">
+      <button id="f-all" aria-pressed="true" data-f="all">All</button>
+      <button id="f-key" aria-pressed="false" data-f="key">Key first</button>
+      <button id="f-left" aria-pressed="false" data-f="left">Remaining</button>
+      <button id="f-hot" aria-pressed="false" data-f="hot">Hot</button>
+    </div>
+  </div>
+
+  <div id="view-checklist">
+    <div class="habit"><b>How to use it:</b> in each block, solve the Key problem first, then use Learn to check your thinking and take the quiz. <b>Weekly mix:</b> 60% current block, 30% review from earlier blocks, 10% one story-style problem. <b>After every problem,</b> write three lines: the cue, the template, the follow-up.</div>
+    <div id="root"></div>
+  </div>
+
+  <div id="view-learn" hidden>
+    <p class="learn-intro">Each card explains the problem from first principles, then hides a beginner-friendly Python solution behind a button so you can try first. Finish with the two-question quiz. Every solution here was run against test cases.</p>
+    <div class="jump" id="jump"></div>
+    <div id="learn-root"></div>
+  </div>
+
+  <footer>Ticks are saved in this browser only. Problem names link to LeetCode.</footer>
+</div>
+
+<script src="learn-a.js"></script>
+<script src="learn-b.js"></script>
+<script>
+const P=[
+ {part:"Before you start"},
+ {n:"00",t:"Foundations",w:"Missing from most lists, and every round assumes them.",i:[
+  [,"Big-O: count loops, know O(1), O(log n), O(n), O(n log n), O(n²)"],[,"Recursion: base case, the call stack, why deep recursion can crash"],[,"Python toolkit: dict, set, list slicing, deque, heapq, sort with key="],[,"Dry-run code on paper with a tiny input before running it"]]},
+ {part:"DSA patterns, in learning order"},
+ {n:"01",t:"Arrays, hashing and prefix sum",w:"Warm-ups and OA filters. Trade space for time.",i:[
+  [1,"Two Sum","two-sum","hot"],[49,"Group Anagrams","group-anagrams","hot"],[238,"Product of Array Except Self","product-of-array-except-self"],[560,"Subarray Sum Equals K","subarray-sum-equals-k"],[3026,"Maximum Good Subarray Sum","maximum-good-subarray-sum",,"Follow-up: return the indices"]]},
+ {n:"02",t:"Two pointers and sliding window",w:"Keep an invariant while scanning once.",i:[
+  [3,"Longest Substring Without Repeating Characters","longest-substring-without-repeating-characters"],[76,"Minimum Window Substring","minimum-window-substring"],[15,"3Sum","3sum"],[18,"4Sum","4sum"],[75,"Sort Colors","sort-colors"],[42,"Trapping Rain Water","trapping-rain-water"]]},
+ {n:"03",t:"Stacks and linked lists",w:"Both are building blocks for LRU Cache.",i:[
+  [206,"Reverse Linked List","reverse-linked-list"],[141,"Linked List Cycle","linked-list-cycle"],[155,"Min Stack","min-stack"],[739,"Daily Temperatures","daily-temperatures"],[84,"Largest Rectangle in Histogram","largest-rectangle-in-histogram"]]},
+ {n:"04",t:"Binary search, including on the answer",w:"Spot “minimum X such that” and search the answer space.",i:[
+  [33,"Search in Rotated Sorted Array","search-in-rotated-sorted-array"],[875,"Koko Eating Bananas","koko-eating-bananas"],[1011,"Capacity To Ship Packages Within D Days","capacity-to-ship-packages-within-d-days"],[1482,"Minimum Number of Days to Make m Bouquets","minimum-number-of-days-to-make-m-bouquets"]]},
+ {n:"05",t:"Trees",w:"Recursion fluency: what each call returns.",i:[
+  [102,"Binary Tree Level Order Traversal","binary-tree-level-order-traversal"],[236,"Lowest Common Ancestor of a Binary Tree","lowest-common-ancestor-of-a-binary-tree"],[863,"All Nodes Distance K in Binary Tree","all-nodes-distance-k-in-binary-tree",,"Try it without a parent map"],[297,"Serialize and Deserialize Binary Tree","serialize-and-deserialize-binary-tree"]]},
+ {n:"06",t:"Heaps, intervals and greedy",w:"Partial order, streams, and picking the right sort key.",i:[
+  [347,"Top K Frequent Elements","top-k-frequent-elements","hot","Follow-up: streaming input"],[23,"Merge k Sorted Lists","merge-k-sorted-lists"],[295,"Find Median from Data Stream","find-median-from-data-stream"],[767,"Reorganize String","reorganize-string"],[56,"Merge Intervals","merge-intervals","hot"],[253,"Meeting Rooms II","meeting-rooms-ii","prem"],[435,"Non-overlapping Intervals","non-overlapping-intervals"],[646,"Maximum Length of Pair Chain","maximum-length-of-pair-chain"]]},
+ {n:"07",t:"Graphs I: BFS, DFS, topological sort",w:"Model the story as nodes and edges, then pick the traversal.",i:[
+  [200,"Number of Islands","number-of-islands"],[994,"Rotting Oranges","rotting-oranges"],[207,"Course Schedule","course-schedule","hot"],[210,"Course Schedule II","course-schedule-ii","hot"]]},
+ {n:"08",t:"Graphs II: shortest path and union-find",w:"Weights, stop limits and connectivity.",i:[
+  [743,"Network Delay Time","network-delay-time"],[787,"Cheapest Flights Within K Stops","cheapest-flights-within-k-stops"],[547,"Number of Provinces","number-of-provinces"],[721,"Accounts Merge","accounts-merge"]]},
+ {n:"09",t:"Design a data structure",w:"The bridge from DSA to LLD. Write the interface first.",i:[
+  [146,"LRU Cache","lru-cache","hot","Most asked problem in recent reports"],[460,"LFU Cache","lfu-cache"],[359,"Logger Rate Limiter","logger-rate-limiter","hot prem"],[362,"Design Hit Counter","design-hit-counter","prem"],[380,"Insert Delete GetRandom O(1)","insert-delete-getrandom-o1"]]},
+ {n:"10",t:"Dynamic programming I",w:"State, transition, base case, then optimise space.",i:[
+  [198,"House Robber","house-robber",,"Go recursion → memo → table → O(1) space"],[213,"House Robber II","house-robber-ii"],[322,"Coin Change","coin-change"],[1143,"Longest Common Subsequence","longest-common-subsequence"],[72,"Edit Distance","edit-distance"],[139,"Word Break","word-break"]]},
+ {n:"11",t:"Dynamic programming II",w:"State machines and tree DP.",i:[
+  [123,"Best Time to Buy and Sell Stock III","best-time-to-buy-and-sell-stock-iii"],[188,"Best Time to Buy and Sell Stock IV","best-time-to-buy-and-sell-stock-iv",,"Generalise to k transactions"],[968,"Binary Tree Cameras","binary-tree-cameras"],[983,"Minimum Cost For Tickets","minimum-cost-for-tickets"]]},
+ {n:"12",t:"Backtracking and trie",w:"Mostly OA insurance.",i:[
+  [78,"Subsets","subsets"],[46,"Permutations","permutations"],[208,"Implement Trie (Prefix Tree)","implement-trie-prefix-tree"]]},
+ {part:"Parallel tracks, a little every week"},
+ {n:"LLD",t:"One 90-minute build a week",w:"Make it run, then add one new requirement yourself and refactor.",i:[
+  [,"Parking lot"],[,"Cache with pluggable eviction (strategy pattern)"],[,"Task manager like JIRA"],[,"Splitwise"],[,"BookMyShow"],[,"Rate limiter"],[,"Chess or snake game"],[,"Extensible file search"]]},
+ {n:"CS",t:"CS fundamentals",w:"Two 45-minute sessions a week, rotating topics.",i:[
+  [,"DBMS: indexing, normalization, ACID, transactions"],[,"SQL: 10 queries a week with joins, GROUP BY, HAVING, DENSE_RANK"],[,"OS: processes vs threads, deadlock, paging, semaphores"],[,"OOP: four pillars, abstract class vs interface, SOLID"],[,"Design patterns: strategy, factory, observer, chain of responsibility"],[,"Networks: HTTP, TCP vs UDP, DNS, what happens when you open a URL"],[,"Concurrency: locks, race conditions, a thread-safe cache"]]},
+ {n:"SD",t:"System design basics",w:"SDE1 gets light design questions; this is also your path to SDE2.",i:[
+  [,"API design: endpoints, request and response shapes"],[,"Database schema design for an app you know"],[,"SQL vs NoSQL, and when to cache"],[,"Load balancers and horizontal scaling in plain words"],[,"Sketch a URL shortener and a simple AI chatbot backend"]]},
+ {n:"STAR",t:"Behavioral stories",w:"8 to 10 stories with numbers, mapped to Amazon Leadership Principles.",i:[
+  [,"Ownership"],[,"Dive Deep"],[,"Deliver Results"],[,"Customer Obsession"],[,"Learn and Be Curious"],[,"Have Backbone; Disagree and Commit"],[,"Using GenAI, and how you verify AI-written code"],[,"Project deep dive: your strongest project, end to end"]]},
+ {n:"OA",t:"Interview readiness",w:"New in 2026 loops, and the habits that turn practice into offers.",i:[
+  [,"Timed mock OA: 2 problems in 90 minutes, every two weeks"],[,"Story-wrapped problem: rewrite it in plain words before coding"],[,"Debug an unfamiliar repo with an AI assistant (Amazon OA part 2)"],[,"One mock interview a week, talking out loud the whole time"],[,"Resume pass: each project line shows a number or an outcome"]]}
+];
+
+const L=window.LEARN||{};
+const KEY="sde1-todo-v1";
+let done={}; try{done=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+let filter="all";
+const root=document.getElementById("root");
+const all=[];
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+P.forEach(s=>{
+  if(s.part){const h=document.createElement("h2");h.className="part";h.textContent=s.part;root.appendChild(h);s.el=h;return}
+  const sec=document.createElement("section");
+  sec.innerHTML=`<div class="sh"><span class="num">${s.n}</span><h3>${s.t}</h3><span class="sc"></span></div><p class="why">${s.w}</p><ul class="items"></ul>`;
+  const ul=sec.querySelector("ul"); s.el=sec; s.items=[];
+  s.i.forEach(([num,name,slug,tags="",note])=>{
+    const id=(num?num:s.n+"-"+name).toString();
+    const card=num?L[num]:null; const isKey=!!(card&&card.key);
+    const li=document.createElement("li");
+    const t=slug?`<a href="https://leetcode.com/problems/${slug}/" target="_blank" rel="noopener">${name}</a>`:name;
+    const chips=(isKey?'<span class="chip key">Key</span>':"")+(tags.includes("hot")?'<span class="chip hot">Hot</span>':"")+(tags.includes("prem")?'<span class="chip prem">Premium</span>':"");
+    li.innerHTML=`<label><input type="checkbox" id="c-${id.replace(/\W+/g,"-")}"><span class="lc">${num??""}</span><span class="t">${t}${note?`<span class="note">${note}</span>`:""}</span>${chips?`<span class="chips">${chips}</span>`:""}</label>${card?`<button class="learn-btn" data-go="${num}">Learn</button>`:""}`;
+    const cb=li.querySelector("input");
+    cb.checked=!!done[id]; li.classList.toggle("done",cb.checked);
+    cb.addEventListener("change",()=>{done[id]=cb.checked;li.classList.toggle("done",cb.checked);try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}update()});
+    li.querySelector("a")?.addEventListener("click",e=>e.stopPropagation());
+    const rec={li,cb,hot:tags.includes("hot"),key:isKey}; s.items.push(rec); all.push(rec); ul.appendChild(li);
+  });
+  root.appendChild(sec);
+});
+
+function update(){
+  let n=0; all.forEach(r=>{if(r.cb.checked)n++});
+  document.getElementById("count").textContent=`${n} / ${all.length} done`;
+  document.getElementById("fill").style.width=(n/all.length*100)+"%";
+  let lastPart=null, partShown=false;
+  const finishPart=()=>{if(lastPart)lastPart.hidden=!partShown};
+  P.forEach(s=>{
+    if(s.part){finishPart();lastPart=s.el;partShown=false;return}
+    const d=s.items.filter(r=>r.cb.checked).length;
+    s.el.querySelector(".sc").textContent=`${d}/${s.items.length}`;
+    let shown=0;
+    s.items.forEach(r=>{const v=filter==="all"||(filter==="left"&&!r.cb.checked)||(filter==="hot"&&r.hot)||(filter==="key"&&r.key);r.li.hidden=!v;if(v)shown++});
+    s.el.hidden=shown===0; if(shown)partShown=true;
+  });
+  finishPart();
+}
+document.querySelectorAll("#filters button").forEach(b=>b.addEventListener("click",()=>{
+  filter=b.dataset.f;document.querySelectorAll("#filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));update()}));
+
+/* Learn view */
+const lroot=document.getElementById("learn-root");
+const jump=document.getElementById("jump");
+P.forEach(s=>{
+  if(s.part||!s.items)return;
+  const cards=s.i.filter(x=>x[0]&&L[x[0]]);
+  if(!cards.length)return;
+  const sec=document.createElement("section");
+  sec.id="lb-"+s.n;
+  sec.innerHTML=`<div class="sh"><span class="num">${s.n}</span><h3>${s.t}</h3></div><p class="why">${s.w}</p>`;
+  const j=document.createElement("a");j.href="#learn";j.textContent=s.n;j.addEventListener("click",e=>{e.preventDefault();show("learn");sec.scrollIntoView({behavior:"smooth"})});jump.appendChild(j);
+  const ordered=cards.slice().sort((a,b)=>(L[b[0]].key?1:0)-(L[a[0]].key?1:0));
+  ordered.forEach(([num,name])=>{
+    const c=L[num];
+    const art=document.createElement("article");
+    art.className="card"+(c.key?" is-key":"");art.id="p"+num;
+    const idea=c.idea.split("\n").map(p=>`<p>${esc(p)}</p>`).join("");
+    const code=esc(c.code).split("\n").map(line=>{const m=line.match(/^(.*?)(\s#\s.*|^\s*#\s.*)$/);return m?`${m[1]}<span class="cm">${m[2]}</span>`:line}).join("\n");
+    const quiz=c.quiz.map((q,qi)=>`<div class="q" data-a="${q[2]}"><p>${qi+1}. ${esc(q[0])}</p><div class="opts">${q[1].map((o,oi)=>`<button data-i="${oi}">${esc(o)}</button>`).join("")}</div><p class="fb" hidden><b></b> ${esc(q[3])}</p></div>`).join("");
+    art.innerHTML=`<div class="ch"><span class="lc">${num}</span><h4>${name}</h4>${c.key?'<span class="chip key">Key</span>':""}</div>
+      ${c.key&&c.unlocks?`<p class="unlocks"><b>Unlocks:</b> ${esc(c.unlocks)}</p>`:""}
+      <div class="label">Think it through</div><div class="idea">${idea}</div>
+      <details><summary>Show Python solution</summary><pre><code>${code}</code></pre><div class="cx">${esc(c.time)}</div></details>
+      <div class="label">Quiz</div><div class="quiz">${quiz}</div>
+      <button class="back" data-back="${num}">Back to checklist</button>`;
+    sec.appendChild(art);
+  });
+  lroot.appendChild(sec);
+});
+lroot.addEventListener("click",e=>{
+  const b=e.target.closest(".opts button");
+  if(b){const q=b.closest(".q");const a=+q.dataset.a;const pick=+b.dataset.i;
+    q.querySelectorAll(".opts button").forEach((x,i)=>{x.disabled=true;if(i===a)x.classList.add("right");else if(i===pick)x.classList.add("wrong")});
+    const fb=q.querySelector(".fb");fb.querySelector("b").textContent=pick===a?"Right.":"Not quite.";fb.hidden=false;return}
+  const back=e.target.closest("[data-back]");
+  if(back){show("checklist");const r=document.querySelector(`#c-${back.dataset.back}`);r?.closest("li")?.scrollIntoView({block:"center"})}
+});
+root.addEventListener("click",e=>{
+  const b=e.target.closest("[data-go]");if(!b)return;
+  show("learn");document.getElementById("p"+b.dataset.go)?.scrollIntoView({block:"start"});
+});
+
+function show(view){
+  const learn=view==="learn";
+  document.getElementById("view-learn").hidden=!learn;
+  document.getElementById("view-checklist").hidden=learn;
+  document.getElementById("filters").hidden=learn;
+  document.getElementById("tab-learn").setAttribute("aria-current",learn?"page":"false");
+  document.getElementById("tab-checklist").setAttribute("aria-current",learn?"false":"page");
+  if(location.hash!=="#"+view){try{history.replaceState(null,"","#"+view)}catch(e){}}
+}
+document.getElementById("tab-learn").addEventListener("click",e=>{e.preventDefault();show("learn");window.scrollTo(0,0)});
+document.getElementById("tab-checklist").addEventListener("click",e=>{e.preventDefault();show("checklist");window.scrollTo(0,0)});
+window.addEventListener("hashchange",()=>show(location.hash==="#learn"?"learn":"checklist"));
+show(location.hash==="#learn"?"learn":"checklist");
+update();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
