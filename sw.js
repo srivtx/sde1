@@ -1,8 +1,8 @@
 // Offline support: app files are cached on install and served cache-first.
 // Bump VERSION whenever you change a file so phones pick up the update.
-const VERSION = "sde1-prep-v1";
+const VERSION = "sde1-prep-v2";
 const APP_FILES = [
-  "./", "./index.html", "./learn-a.js", "./learn-b.js", "./manifest.webmanifest",
+  "./", "./index.html", "./learn-a.js", "./learn-b.js", "./learn-c.js", "./learn-d.js", "./learn-e.js", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"
 ];
 

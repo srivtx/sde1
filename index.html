@@ -76,6 +76,10 @@ input[type=checkbox]:checked::after{content:"";width:9px;height:5px;border:2px s
 .chip.hot{background:var(--hot-soft);color:var(--hot)}
 .chip.prem{background:var(--accent-soft);color:var(--accent)}
 .chip.key{background:var(--key-soft);color:var(--key)}
+.chip.next{background:var(--fg);color:var(--bg)}
+.mastery{margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:14px;color:var(--muted)}
+.mastery b{color:var(--fg)}
+.mastery ol{margin:6px 0 0;padding-left:20px}
 .learn-btn{font:600 12px var(--body);color:var(--accent);background:none;border:1px solid var(--line);border-radius:6px;padding:3px 9px;cursor:pointer;flex:none}
 li.done .t,li.done .lc{color:var(--done)}
 li.done .t a{text-decoration:line-through}
@@ -119,7 +123,7 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
 <div class="wrap">
   <header>
     <h1>SDE1 Prep Checklist</h1>
-    <p>From the July to November 2026 interview research, in learning order. <span class="chip key">Key</span> problems teach a whole pattern, so solve them first and the rest of the block gets easy. <span class="chip hot">Hot</span> problems showed up most in recent reports.</p>
+    <p>Built technique-first: every problem is here because it teaches one move no other problem on the list teaches, and the grey line under each name says which. <span class="chip key">Key</span> problems unlock a whole pattern, so solve them first. <span class="chip hot">Hot</span> problems showed up most in recent interview reports.</p>
   </header>
 
   <div class="bar">
@@ -138,6 +142,7 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
 
   <div id="view-checklist">
     <div class="habit"><b>How to use it:</b> in each block, solve the Key problem first, then use Learn to check your thinking and take the quiz. <b>Weekly mix:</b> 60% current block, 30% review from earlier blocks, 10% one story-style problem. <b>After every problem,</b> write three lines: the cue, the template, the follow-up.</div>
+    <div class="mastery"><b>A pattern counts as mastered when you can:</b><ol><li>Spot it in a problem you have never seen.</li><li>Write the brute force and name its bottleneck.</li><li>Derive the faster idea yourself and explain why it is correct.</li><li>Code it without a template, then state time and space.</li><li>Solve one unseen medium variation of it.</li></ol></div>
     <div id="root"></div>
   </div>
 
@@ -152,36 +157,50 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
 
 <script src="learn-a.js"></script>
 <script src="learn-b.js"></script>
+<script src="learn-c.js"></script>
+<script src="learn-d.js"></script>
+<script src="learn-e.js"></script>
 <script>
 const P=[
  {part:"Before you start"},
- {n:"00",t:"Foundations",w:"Missing from most lists, and every round assumes them.",i:[
+ {n:"00",t:"Foundations",w:"Every round assumes these.",i:[
   [,"Big-O: count loops, know O(1), O(log n), O(n), O(n log n), O(n²)"],[,"Recursion: base case, the call stack, why deep recursion can crash"],[,"Python toolkit: dict, set, list slicing, deque, heapq, sort with key="],[,"Dry-run code on paper with a tiny input before running it"]]},
- {part:"DSA patterns, in learning order"},
- {n:"01",t:"Arrays, hashing and prefix sum",w:"Warm-ups and OA filters. Trade space for time.",i:[
-  [1,"Two Sum","two-sum","hot"],[49,"Group Anagrams","group-anagrams","hot"],[238,"Product of Array Except Self","product-of-array-except-self"],[560,"Subarray Sum Equals K","subarray-sum-equals-k"],[3026,"Maximum Good Subarray Sum","maximum-good-subarray-sum",,"Follow-up: return the indices"]]},
+ {part:"Core problems, in learning order"},
+ {n:"01",t:"Arrays, strings, hashing and prefix sums",w:"Warm-ups and OA filters. Trade memory for speed.",i:[
+  [1,"Two Sum","two-sum","hot","Hash map: look up the complement"],[49,"Group Anagrams","group-anagrams","hot","Hash map with a canonical key"],[53,"Maximum Subarray","maximum-subarray",,"Kadane's algorithm"],[128,"Longest Consecutive Sequence","longest-consecutive-sequence",,"Hash set, count only from run starts"],[169,"Majority Element","majority-element",,"Boyer-Moore voting"],[238,"Product of Array Except Self","product-of-array-except-self",,"Prefix and suffix products"],[560,"Subarray Sum Equals K","subarray-sum-equals-k",,"Prefix sum + hash map (count)"],[525,"Contiguous Array","contiguous-array",,"Transform 0 to −1; prefix sum + first index (longest)"],[974,"Subarray Sums Divisible by K","subarray-sums-divisible-by-k",,"Prefix sums modulo k"],[3026,"Maximum Good Subarray Sum","maximum-good-subarray-sum",,"Prefix sum + best start per value · Follow-up: return the indices"],[1094,"Car Pooling","car-pooling",,"Difference array"],[41,"First Missing Positive","first-missing-positive",,"Cyclic sort: the array as its own hash table"],[31,"Next Permutation","next-permutation",,"Rightmost drop, swap, reverse the tail"],[912,"Sort an Array","sort-an-array",,"Merge sort yourself (and counting inversions)"],[8,"String to Integer (atoi)","string-to-integer-atoi",,"Edge cases and overflow, listed before coding"]]},
  {n:"02",t:"Two pointers and sliding window",w:"Keep an invariant while scanning once.",i:[
-  [3,"Longest Substring Without Repeating Characters","longest-substring-without-repeating-characters"],[76,"Minimum Window Substring","minimum-window-substring"],[15,"3Sum","3sum"],[18,"4Sum","4sum"],[75,"Sort Colors","sort-colors"],[42,"Trapping Rain Water","trapping-rain-water"]]},
- {n:"03",t:"Stacks and linked lists",w:"Both are building blocks for LRU Cache.",i:[
-  [206,"Reverse Linked List","reverse-linked-list"],[141,"Linked List Cycle","linked-list-cycle"],[155,"Min Stack","min-stack"],[739,"Daily Temperatures","daily-temperatures"],[84,"Largest Rectangle in Histogram","largest-rectangle-in-histogram"]]},
- {n:"04",t:"Binary search, including on the answer",w:"Spot “minimum X such that” and search the answer space.",i:[
-  [33,"Search in Rotated Sorted Array","search-in-rotated-sorted-array"],[875,"Koko Eating Bananas","koko-eating-bananas"],[1011,"Capacity To Ship Packages Within D Days","capacity-to-ship-packages-within-d-days"],[1482,"Minimum Number of Days to Make m Bouquets","minimum-number-of-days-to-make-m-bouquets"]]},
- {n:"05",t:"Trees",w:"Recursion fluency: what each call returns.",i:[
-  [102,"Binary Tree Level Order Traversal","binary-tree-level-order-traversal"],[236,"Lowest Common Ancestor of a Binary Tree","lowest-common-ancestor-of-a-binary-tree"],[863,"All Nodes Distance K in Binary Tree","all-nodes-distance-k-in-binary-tree",,"Try it without a parent map"],[297,"Serialize and Deserialize Binary Tree","serialize-and-deserialize-binary-tree"]]},
- {n:"06",t:"Heaps, intervals and greedy",w:"Partial order, streams, and picking the right sort key.",i:[
-  [347,"Top K Frequent Elements","top-k-frequent-elements","hot","Follow-up: streaming input"],[23,"Merge k Sorted Lists","merge-k-sorted-lists"],[295,"Find Median from Data Stream","find-median-from-data-stream"],[767,"Reorganize String","reorganize-string"],[56,"Merge Intervals","merge-intervals","hot"],[253,"Meeting Rooms II","meeting-rooms-ii","prem"],[435,"Non-overlapping Intervals","non-overlapping-intervals"],[646,"Maximum Length of Pair Chain","maximum-length-of-pair-chain"]]},
- {n:"07",t:"Graphs I: BFS, DFS, topological sort",w:"Model the story as nodes and edges, then pick the traversal.",i:[
-  [200,"Number of Islands","number-of-islands"],[994,"Rotting Oranges","rotting-oranges"],[207,"Course Schedule","course-schedule","hot"],[210,"Course Schedule II","course-schedule-ii","hot"]]},
- {n:"08",t:"Graphs II: shortest path and union-find",w:"Weights, stop limits and connectivity.",i:[
-  [743,"Network Delay Time","network-delay-time"],[787,"Cheapest Flights Within K Stops","cheapest-flights-within-k-stops"],[547,"Number of Provinces","number-of-provinces"],[721,"Accounts Merge","accounts-merge"]]},
- {n:"09",t:"Design a data structure",w:"The bridge from DSA to LLD. Write the interface first.",i:[
-  [146,"LRU Cache","lru-cache","hot","Most asked problem in recent reports"],[460,"LFU Cache","lfu-cache"],[359,"Logger Rate Limiter","logger-rate-limiter","hot prem"],[362,"Design Hit Counter","design-hit-counter","prem"],[380,"Insert Delete GetRandom O(1)","insert-delete-getrandom-o1"]]},
- {n:"10",t:"Dynamic programming I",w:"State, transition, base case, then optimise space.",i:[
-  [198,"House Robber","house-robber",,"Go recursion → memo → table → O(1) space"],[213,"House Robber II","house-robber-ii"],[322,"Coin Change","coin-change"],[1143,"Longest Common Subsequence","longest-common-subsequence"],[72,"Edit Distance","edit-distance"],[139,"Word Break","word-break"]]},
- {n:"11",t:"Dynamic programming II",w:"State machines and tree DP.",i:[
-  [123,"Best Time to Buy and Sell Stock III","best-time-to-buy-and-sell-stock-iii"],[188,"Best Time to Buy and Sell Stock IV","best-time-to-buy-and-sell-stock-iv",,"Generalise to k transactions"],[968,"Binary Tree Cameras","binary-tree-cameras"],[983,"Minimum Cost For Tickets","minimum-cost-for-tickets"]]},
- {n:"12",t:"Backtracking and trie",w:"Mostly OA insurance.",i:[
-  [78,"Subsets","subsets"],[46,"Permutations","permutations"],[208,"Implement Trie (Prefix Tree)","implement-trie-prefix-tree"]]},
+  [3,"Longest Substring Without Repeating Characters","longest-substring-without-repeating-characters",,"Variable window: longest valid"],[76,"Minimum Window Substring","minimum-window-substring",,"Variable window: shortest valid, need-counts"],[567,"Permutation in String","permutation-in-string",,"Fixed window + letter counts"],[438,"Find All Anagrams in a String","find-all-anagrams-in-a-string",,"Fixed window, collect every match"],[424,"Longest Repeating Character Replacement","longest-repeating-character-replacement",,"Valid while size − top count ≤ k"],[209,"Minimum Size Subarray Sum","minimum-size-subarray-sum","next","Variable window: shortest with sum ≥ target"],[930,"Binary Subarrays With Sum","binary-subarrays-with-sum",,"Exactly K = atMost(K) − atMost(K − 1)"],[167,"Two Sum II","two-sum-ii-input-array-is-sorted",,"Opposite pointers on a sorted array"],[15,"3Sum","3sum",,"Sort, fix one, two pointers, skip duplicates"],[18,"4Sum","4sum",,"k-Sum: extra loops around two pointers"],[11,"Container With Most Water","container-with-most-water",,"Greedy pointers: move the shorter wall"],[75,"Sort Colors","sort-colors",,"Dutch national flag (three pointers)"],[42,"Trapping Rain Water","trapping-rain-water",,"Two pointers with running maxima"]]},
+ {n:"03",t:"Stacks, queues and monotonic structures",w:"Most-recent-first, nesting, and next-greater questions.",i:[
+  [20,"Valid Parentheses","valid-parentheses",,"Stack matching"],[155,"Min Stack","min-stack",,"Stack that stores the min so far"],[232,"Implement Queue using Stacks","implement-queue-using-stacks",,"Two stacks, amortized O(1)"],[735,"Asteroid Collision","asteroid-collision",,"Stack simulation"],[394,"Decode String","decode-string",,"Stack for nesting"],[227,"Basic Calculator II","basic-calculator-ii",,"Stack for operator precedence"],[739,"Daily Temperatures","daily-temperatures",,"Monotonic stack: next greater"],[402,"Remove K Digits","remove-k-digits",,"Monotonic stack greedy"],[84,"Largest Rectangle in Histogram","largest-rectangle-in-histogram",,"Monotonic stack: walls on both sides"],[907,"Sum of Subarray Minimums","sum-of-subarray-minimums",,"Contribution technique"],[239,"Sliding Window Maximum","sliding-window-maximum",,"Monotonic deque"]]},
+ {n:"04",t:"Linked lists",w:"Pointer surgery. Draw the arrows before you code.",i:[
+  [206,"Reverse Linked List","reverse-linked-list",,"Pointer reversal"],[21,"Merge Two Sorted Lists","merge-two-sorted-lists",,"Dummy node + merge"],[19,"Remove Nth Node From End of List","remove-nth-node-from-end-of-list",,"Two pointers with a gap of n"],[141,"Linked List Cycle","linked-list-cycle",,"Floyd: fast and slow"],[142,"Linked List Cycle II","linked-list-cycle-ii",,"Floyd phase 2: the cycle's start"],[287,"Find the Duplicate Number","find-the-duplicate-number",,"Index → value as a linked list"],[2,"Add Two Numbers","add-two-numbers",,"Digit by digit with a carry"],[143,"Reorder List","reorder-list",,"Compose: middle + reverse + merge"],[25,"Reverse Nodes in k-Group","reverse-nodes-in-k-group",,"Reverse in blocks and reconnect"]]},
+ {n:"05",t:"Binary search",w:"Throw away half the search space with every check.",i:[
+  [704,"Binary Search","binary-search",,"The exact-match template"],[34,"Find First and Last Position of Element in Sorted Array","find-first-and-last-position-of-element-in-sorted-array",,"Lower bound (boundary search)"],[33,"Search in Rotated Sorted Array","search-in-rotated-sorted-array",,"Find the sorted half"],[153,"Find Minimum in Rotated Sorted Array","find-minimum-in-rotated-sorted-array",,"Compare mid with the right end"],[162,"Find Peak Element","find-peak-element",,"Binary search by slope, not sortedness"],[240,"Search a 2D Matrix II","search-a-2d-matrix-ii",,"Staircase search from a corner"],[875,"Koko Eating Bananas","koko-eating-bananas",,"Binary search on the answer"],[1011,"Capacity To Ship Packages Within D Days","capacity-to-ship-packages-within-d-days",,"Answer-space search + greedy check"],[1482,"Minimum Number of Days to Make m Bouquets","minimum-number-of-days-to-make-m-bouquets",,"Answer-space search on days"]]},
+ {n:"06",t:"Trees and BST",w:"Recursion fluency: decide what each call returns.",i:[
+  [104,"Maximum Depth of Binary Tree","maximum-depth-of-binary-tree",,"Ask the children, combine"],[102,"Binary Tree Level Order Traversal","binary-tree-level-order-traversal",,"BFS one level at a time"],[543,"Diameter of Binary Tree","diameter-of-binary-tree",,"Return height, record the best"],[124,"Binary Tree Maximum Path Sum","binary-tree-maximum-path-sum",,"Same, dropping negative branches"],[236,"Lowest Common Ancestor of a Binary Tree","lowest-common-ancestor-of-a-binary-tree",,"Pass what you found upward"],[863,"All Nodes Distance K in Binary Tree","all-nodes-distance-k-in-binary-tree",,"Distance passed up the recursion · Try it without a parent map"],[98,"Validate Binary Search Tree","validate-binary-search-tree",,"Pass down an allowed range"],[230,"Kth Smallest Element in a BST","kth-smallest-element-in-a-bst",,"Iterative inorder = sorted order"],[450,"Delete Node in a BST","delete-node-in-a-bst",,"Replace with the inorder successor"],[105,"Construct Binary Tree from Preorder and Inorder Traversal","construct-binary-tree-from-preorder-and-inorder-traversal",,"Preorder gives roots, inorder gives sides"],[437,"Path Sum III","path-sum-iii",,"Prefix sums on a path + backtracking"],[297,"Serialize and Deserialize Binary Tree","serialize-and-deserialize-binary-tree",,"Preorder with null markers"]]},
+ {n:"07",t:"Heaps, intervals and greedy",w:"Partial order, streams, scheduling, and proving a greedy choice.",i:[
+  [215,"Kth Largest Element in an Array","kth-largest-element-in-an-array",,"Size-k heap or Quickselect"],[347,"Top K Frequent Elements","top-k-frequent-elements","hot","Count + size-k heap · Follow-up: streaming input"],[23,"Merge k Sorted Lists","merge-k-sorted-lists",,"K-way merge with a heap"],[295,"Find Median from Data Stream","find-median-from-data-stream",,"Two heaps"],[767,"Reorganize String","reorganize-string",,"Max-heap greedy with a cooldown"],[621,"Task Scheduler","task-scheduler",,"Count the frame of the top task"],[1834,"Single-Threaded CPU","single-threaded-cpu",,"Event simulation with a heap"],[1642,"Furthest Building You Can Reach","furthest-building-you-can-reach",,"Regret greedy: swap the worst choice later"],[56,"Merge Intervals","merge-intervals","hot","Sort by start, then merge"],[253,"Meeting Rooms II","meeting-rooms-ii","prem","Min-heap of end times"],[435,"Non-overlapping Intervals","non-overlapping-intervals",,"Sort by end to keep the most"],[646,"Maximum Length of Pair Chain","maximum-length-of-pair-chain",,"Same greedy on chains"],[55,"Jump Game","jump-game",,"Greedy furthest reach"],[45,"Jump Game II","jump-game-ii",,"Greedy BFS layers"],[134,"Gas Station","gas-station",,"Restart where the tank fails"],[135,"Candy","candy",,"Two one-sided passes"],[179,"Largest Number","largest-number",,"Custom sort order (exchange argument)"]]},
+ {n:"08",t:"Matrices",w:"2D traversal and in-place tricks.",i:[
+  [54,"Spiral Matrix","spiral-matrix",,"Shrinking boundaries"],[48,"Rotate Image","rotate-image",,"Transpose + reverse"],[73,"Set Matrix Zeroes","set-matrix-zeroes",,"First row and column as markers"],[304,"Range Sum Query 2D - Immutable","range-sum-query-2d-immutable",,"2D prefix sums"]]},
+ {n:"09",t:"Graphs I: traversal and modelling",w:"Turn the story into nodes, edges and state, then pick the traversal.",i:[
+  [200,"Number of Islands","number-of-islands",,"Flood fill"],[994,"Rotting Oranges","rotting-oranges",,"Multi-source BFS"],[133,"Clone Graph","clone-graph",,"Copy map doubles as visited"],[417,"Pacific Atlantic Water Flow","pacific-atlantic-water-flow",,"Search backwards from the edges"],[127,"Word Ladder","word-ladder",,"Implicit graph BFS"],[785,"Is Graph Bipartite?","is-graph-bipartite",,"Two-colouring"],[1293,"Shortest Path in a Grid with Obstacles Elimination","shortest-path-in-a-grid-with-obstacles-elimination",,"BFS over (cell, state)"],[207,"Course Schedule","course-schedule","hot","Kahn's topological sort"],[210,"Course Schedule II","course-schedule-ii","hot","Topological order"],[2050,"Parallel Courses III","parallel-courses-iii",,"Topological sort + DP of finish times"],[269,"Alien Dictionary","alien-dictionary","prem","Derive edges, then topological sort"]]},
+ {n:"10",t:"Graphs II: weighted paths and connectivity",w:"Weights, limits, groups and spanning trees.",i:[
+  [743,"Network Delay Time","network-delay-time",,"Dijkstra"],[787,"Cheapest Flights Within K Stops","cheapest-flights-within-k-stops",,"Bellman-Ford by rounds"],[1631,"Path With Minimum Effort","path-with-minimum-effort",,"Dijkstra with max instead of sum"],[547,"Number of Provinces","number-of-provinces",,"Union-find groups"],[721,"Accounts Merge","accounts-merge",,"Union-find on keys"],[684,"Redundant Connection","redundant-connection",,"Union-find cycle detection"],[1584,"Min Cost to Connect All Points","min-cost-to-connect-all-points",,"Minimum spanning tree (Prim)"]]},
+ {n:"11",t:"Design a data structure",w:"The bridge from DSA to LLD. Write the interface first.",i:[
+  [146,"LRU Cache","lru-cache","hot","Hash map + doubly linked list · Most asked problem in recent reports"],[460,"LFU Cache","lfu-cache",,"Frequency buckets"],[359,"Logger Rate Limiter","logger-rate-limiter","hot prem","Last-seen time per key"],[362,"Design Hit Counter","design-hit-counter","prem","Queue of timestamps"],[380,"Insert Delete GetRandom O(1)","insert-delete-getrandom-o1",,"List + index map, swap-delete"],[706,"Design HashMap","design-hashmap",,"Buckets and chaining"],[981,"Time Based Key-Value Store","time-based-key-value-store",,"Dictionary of lists + boundary search"],[355,"Design Twitter","design-twitter",,"Object design + heap merge of feeds"]]},
+ {n:"12",t:"Dynamic programming I: 1D and knapsack",w:"State, transition, base case, then optimise space.",i:[
+  [198,"House Robber","house-robber",,"1D DP · Go recursion → memo → table → O(1) space"],[213,"House Robber II","house-robber-ii",,"Break the circle into two lines"],[322,"Coin Change","coin-change",,"Unbounded knapsack (minimum)"],[518,"Coin Change II","coin-change-ii",,"Count combinations: coin loop outside"],[416,"Partition Equal Subset Sum","partition-equal-subset-sum",,"0/1 knapsack: loop sums downward"],[91,"Decode Ways","decode-ways",,"1D DP with conditions"],[152,"Maximum Product Subarray","maximum-product-subarray",,"Track both max and min"],[139,"Word Break","word-break",,"DP over split points"],[300,"Longest Increasing Subsequence","longest-increasing-subsequence",,"O(n²) DP, then patience tails"]]},
+ {n:"13",t:"Dynamic programming II: grids and strings",w:"Two indexes, one table.",i:[
+  [62,"Unique Paths","unique-paths",,"Grid DP"],[329,"Longest Increasing Path in a Matrix","longest-increasing-path-in-a-matrix",,"Memoised DFS on a DAG"],[1143,"Longest Common Subsequence","longest-common-subsequence",,"Two-string DP grid"],[72,"Edit Distance","edit-distance",,"Two-string DP with three edits"],[5,"Longest Palindromic Substring","longest-palindromic-substring",,"Expand around centres"]]},
+ {n:"14",t:"Dynamic programming III: state machines and trees",w:"When one number per index isn't enough.",i:[
+  [123,"Best Time to Buy and Sell Stock III","best-time-to-buy-and-sell-stock-iii",,"State machine, two transactions"],[188,"Best Time to Buy and Sell Stock IV","best-time-to-buy-and-sell-stock-iv",,"State machine, k transactions"],[983,"Minimum Cost For Tickets","minimum-cost-for-tickets",,"Look back by pass length"],[337,"House Robber III","house-robber-iii",,"Tree DP: (rob, skip) pair"],[968,"Binary Tree Cameras","binary-tree-cameras",,"Tree DP with three states"]]},
+ {n:"15",t:"Backtracking and tries",w:"Choose, explore, undo. Prune early.",i:[
+  [78,"Subsets","subsets",,"Take or skip"],[90,"Subsets II","subsets-ii",,"Skip equal siblings"],[46,"Permutations","permutations",,"Choose unused, then undo"],[39,"Combination Sum","combination-sum",,"Reuse + sort-and-break pruning"],[79,"Word Search","word-search",,"Grid backtracking with undo"],[51,"N-Queens","n-queens",,"Constraint sets for pruning"],[208,"Implement Trie (Prefix Tree)","implement-trie-prefix-tree",,"Trie"],[212,"Word Search II","word-search-ii",,"Trie + grid backtracking"]]},
+ {n:"16",t:"Bits and math",w:"Small tricks that make some problems one line.",i:[
+  [136,"Single Number","single-number",,"XOR cancels pairs"],[191,"Number of 1 Bits","number-of-1-bits",,"n & (n − 1) drops the lowest bit"],[338,"Counting Bits","counting-bits",,"DP over bits"],[204,"Count Primes","count-primes",,"Sieve of Eratosthenes"],[50,"Pow(x, n)","powx-n",,"Fast exponentiation"],[1071,"Greatest Common Divisor of Strings","greatest-common-divisor-of-strings",,"Euclid's GCD"]]},
+ {part:"Stretch: after the core, toward SDE2"},
+ {n:"S",t:"Stretch algorithms",w:"Rarer at SDE1. Start these only once the core patterns feel automatic. Notes only, no lessons yet.",stretch:true,i:[
+  [4,"Median of Two Sorted Arrays","median-of-two-sorted-arrays",,"Binary search on a partition"],[312,"Burst Balloons","burst-balloons",,"Interval DP: pick the LAST balloon"],[486,"Predict the Winner","predict-the-winner",,"Game DP: my score minus yours"],[847,"Shortest Path Visiting All Nodes","shortest-path-visiting-all-nodes",,"BFS over (node, visited bitmask)"],[2290,"Minimum Obstacle Removal to Reach Corner","minimum-obstacle-removal-to-reach-corner",,"0-1 BFS with a deque"],[1192,"Critical Connections in a Network","critical-connections-in-a-network",,"Tarjan's bridges (discovery and low times)"],[1334,"Find the City With the Smallest Number of Neighbors at a Threshold Distance","find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance",,"Floyd-Warshall all-pairs"],[307,"Range Sum Query - Mutable","range-sum-query-mutable",,"Fenwick or segment tree"],[28,"Find the Index of the First Occurrence in a String","find-the-index-of-the-first-occurrence-in-a-string",,"KMP prefix function"],[260,"Single Number III","single-number-iii",,"Split by the lowest set bit"],[421,"Maximum XOR of Two Numbers in an Array","maximum-xor-of-two-numbers-in-an-array",,"Bitwise trie"]]},
  {part:"Parallel tracks, a little every week"},
  {n:"LLD",t:"One 90-minute build a week",w:"Make it run, then add one new requirement yourself and refactor.",i:[
   [,"Parking lot"],[,"Cache with pluggable eviction (strategy pattern)"],[,"Task manager like JIRA"],[,"Splitwise"],[,"BookMyShow"],[,"Rate limiter"],[,"Chess or snake game"],[,"Extensible file search"]]},
@@ -198,6 +217,7 @@ const P=[
 const L=window.LEARN||{};
 const KEY="sde1-todo-v1";
 let done={}; try{done=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const DEFAULT_DONE=new Set(["76","3","567","438","424","15"]);  // already solved
 let filter="all";
 const root=document.getElementById("root");
 const all=[];
@@ -213,21 +233,22 @@ P.forEach(s=>{
     const card=num?L[num]:null; const isKey=!!(card&&card.key);
     const li=document.createElement("li");
     const t=slug?`<a href="https://leetcode.com/problems/${slug}/" target="_blank" rel="noopener">${name}</a>`:name;
-    const chips=(isKey?'<span class="chip key">Key</span>':"")+(tags.includes("hot")?'<span class="chip hot">Hot</span>':"")+(tags.includes("prem")?'<span class="chip prem">Premium</span>':"");
+    const chips=(tags.includes("next")?'<span class="chip next">Next up</span>':"")+(isKey?'<span class="chip key">Key</span>':"")+(tags.includes("hot")?'<span class="chip hot">Hot</span>':"")+(tags.includes("prem")?'<span class="chip prem">Premium</span>':"");
     li.innerHTML=`<label><input type="checkbox" id="c-${id.replace(/\W+/g,"-")}"><span class="lc">${num??""}</span><span class="t">${t}${note?`<span class="note">${note}</span>`:""}</span>${chips?`<span class="chips">${chips}</span>`:""}</label>${card?`<button class="learn-btn" data-go="${num}">Learn</button>`:""}`;
     const cb=li.querySelector("input");
-    cb.checked=!!done[id]; li.classList.toggle("done",cb.checked);
+    cb.checked=(id in done)?!!done[id]:DEFAULT_DONE.has(id); li.classList.toggle("done",cb.checked);
     cb.addEventListener("change",()=>{done[id]=cb.checked;li.classList.toggle("done",cb.checked);try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}update()});
     li.querySelector("a")?.addEventListener("click",e=>e.stopPropagation());
-    const rec={li,cb,hot:tags.includes("hot"),key:isKey}; s.items.push(rec); all.push(rec); ul.appendChild(li);
+    const rec={li,cb,hot:tags.includes("hot"),key:isKey,problem:!!num,stretch:!!s.stretch}; s.items.push(rec); all.push(rec); ul.appendChild(li);
   });
   root.appendChild(sec);
 });
 
 function update(){
-  let n=0; all.forEach(r=>{if(r.cb.checked)n++});
-  document.getElementById("count").textContent=`${n} / ${all.length} done`;
-  document.getElementById("fill").style.width=(n/all.length*100)+"%";
+  let n=0,c=0,sn=0,sc=0;
+  all.forEach(r=>{if(!r.problem)return;if(r.stretch){sc++;if(r.cb.checked)sn++}else{c++;if(r.cb.checked)n++}});
+  document.getElementById("count").textContent=`${n} / ${c} problems · stretch ${sn}/${sc}`;
+  document.getElementById("fill").style.width=(c?n/c*100:0)+"%";
   let lastPart=null, partShown=false;
   const finishPart=()=>{if(lastPart)lastPart.hidden=!partShown};
   P.forEach(s=>{

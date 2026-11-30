@@ -5,12 +5,15 @@
 An installable study app for SDE1 (entry-level software engineer) interviews, built from
 interview reports from July to November 2026.
 
-- **58 LeetCode problems in learning order**, grouped into 12 pattern blocks: hashing and prefix sums,
-  two pointers and sliding window, stacks and linked lists, binary search, trees, heaps and intervals,
-  graphs, design-a-data-structure, dynamic programming, and backtracking.
-- **20 Key problems.** Each one teaches a whole pattern, and its card lists the problems it unlocks.
+- **149 core problems, built technique-first.** Each one is in the list because it teaches a move
+  no other problem teaches (Kadane, difference arrays, cyclic sort, monotonic deque, contribution
+  counting, BFS over state, topological sort with DP, regret greedy, 0/1 vs unbounded knapsack,
+  MST, and more). The technique is shown under every problem.
+- **16 skill blocks** in learning order, plus **11 stretch algorithms** (KMP, Fenwick tree, 0-1 BFS,
+  Tarjan's bridges, Floyd-Warshall, interval DP, bitmask BFS) for later.
+- **36 Key problems.** Each one unlocks a whole pattern, and its card lists the problems it unlocks.
 - **A Learn page for every problem**: a first-principles explanation, a beginner-friendly Python
-  solution (tested), time and space complexity, and a two-question quiz.
+  solution (every one tested), time and space complexity, and a two-question quiz.
 - **Parallel tracks**: foundations, LLD builds, CS fundamentals, system design basics,
   behavioral (STAR) stories, and interview readiness.
 - **Works offline** once installed. Your ticks are saved on your device.
