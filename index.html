@@ -4,10 +4,11 @@
 <title>SDE1 Prep Checklist</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1f7a5c">
+<meta name="theme-color" content="#0b241d">
 <meta name="description" content="SDE1 interview prep checklist with first-principles lessons, Python solutions and quizzes.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -77,6 +78,31 @@ input[type=checkbox]:checked::after{content:"";width:9px;height:5px;border:2px s
 .chip.prem{background:var(--accent-soft);color:var(--accent)}
 .chip.key{background:var(--key-soft);color:var(--key)}
 .chip.next{background:var(--fg);color:var(--bg)}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+.brand img{flex:none;border-radius:12px;box-shadow:0 2px 10px rgba(11,36,29,.25)}
+.brand h1{margin:0;flex:1;min-width:0}
+.install{font:600 13px var(--body);background:var(--fg);color:var(--bg);border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+.card-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.card-actions .back{margin-top:0}
+.quiz-one{font:600 13px var(--body);color:var(--accent);background:var(--accent-soft);border:0;border-radius:8px;padding:7px 12px;cursor:pointer}
+.qz-setup{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:22px}
+.qz-setup label{font:600 13px var(--body);color:var(--muted)}
+.qz-setup select{font:14px var(--body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;flex:1;min-width:0;max-width:100%}
+.qz-primary{font:600 14px var(--body);background:var(--accent);color:var(--bg);border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+.qz-card{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 18px 18px}
+.qz-top{display:flex;justify-content:space-between;font:500 12px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.qz-bar{height:4px;background:var(--line);border-radius:99px;margin:8px 0 18px;overflow:hidden}
+.qz-bar div{height:100%;background:var(--accent);transition:width .25s}
+.qz-from{margin:0 0 6px;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:baseline}
+.qz-from .lc{width:auto}
+.qz-q{font:600 18px/1.45 var(--display);margin:0 0 16px;text-wrap:balance}
+.qz-actions{margin-top:16px;display:flex;justify-content:flex-end}
+.qz-big{font:700 44px/1.1 var(--display);margin:4px 0}
+.qz-msg{margin:0 0 4px;color:var(--muted)}
+.qz-missed{display:flex;flex-direction:column;gap:6px}
+.qz-missed button{text-align:left;font:14px var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;display:flex;gap:8px}
+.qz-missed .lc{width:auto}
+.qz-empty{margin:0;color:var(--muted)}
 .mastery{margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:14px;color:var(--muted)}
 .mastery b{color:var(--fg)}
 .mastery ol{margin:6px 0 0;padding-left:20px}
@@ -114,7 +140,7 @@ pre .cm{color:var(--comment)}
 .fb b{color:var(--fg)}
 .back{display:inline-block;margin-top:12px;font:600 12px var(--body);color:var(--muted);background:none;border:0;padding:0;cursor:pointer}
 footer{margin-top:40px;color:var(--muted);font-size:13px}
-@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+@media (prefers-reduced-motion:reduce){.fill,.qz-bar div{transition:none}}
 </style>
 <style>*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
@@ -122,7 +148,7 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
 
 <div class="wrap">
   <header>
-    <h1>SDE1 Prep Checklist</h1>
+    <div class="brand"><img src="icons/logo.svg" alt="" width="46" height="46"><h1>SDE1 Prep Checklist</h1><button id="install-btn" class="install" hidden>Install app</button></div>
     <p>Built technique-first: every problem is here because it teaches one move no other problem on the list teaches, and the grey line under each name says which. <span class="chip key">Key</span> problems unlock a whole pattern, so solve them first. <span class="chip hot">Hot</span> problems showed up most in recent interview reports.</p>
   </header>
 
@@ -130,6 +156,7 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
     <nav class="tabs" aria-label="Views">
       <a href="#checklist" id="tab-checklist" aria-current="page">Checklist</a>
       <a href="#learn" id="tab-learn">Learn</a>
+      <a href="#quiz" id="tab-quiz">Quiz</a>
     </nav>
     <div class="prog"><div class="track"><div class="fill" id="fill"></div></div><span class="count" id="count">0 / 0</span></div>
     <div class="filters" id="filters" role="group" aria-label="Filter">
@@ -141,15 +168,27 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
   </div>
 
   <div id="view-checklist">
-    <div class="habit"><b>How to use it:</b> in each block, solve the Key problem first, then use Learn to check your thinking and take the quiz. <b>Weekly mix:</b> 60% current block, 30% review from earlier blocks, 10% one story-style problem. <b>After every problem,</b> write three lines: the cue, the template, the follow-up.</div>
+    <div class="habit"><b>How to use it:</b> in each block, solve the Key problem first, then read its Learn card and test yourself in the Quiz tab. Quiz on problems you've ticked every few days, so old patterns stay fresh. <b>Weekly mix:</b> 60% current block, 30% review from earlier blocks, 10% one story-style problem. <b>After every problem,</b> write three lines: the cue, the template, the follow-up.</div>
     <div class="mastery"><b>A pattern counts as mastered when you can:</b><ol><li>Spot it in a problem you have never seen.</li><li>Write the brute force and name its bottleneck.</li><li>Derive the faster idea yourself and explain why it is correct.</li><li>Code it without a template, then state time and space.</li><li>Solve one unseen medium variation of it.</li></ol></div>
     <div id="root"></div>
   </div>
 
   <div id="view-learn" hidden>
-    <p class="learn-intro">Each card explains the problem from first principles, then hides a beginner-friendly Python solution behind a button so you can try first. Finish with the two-question quiz. Every solution here was run against test cases.</p>
+    <p class="learn-intro">Each card explains the problem from first principles, then hides a beginner-friendly Python solution behind a button so you can try first. Every solution here was run against test cases. When you are done reading, test yourself in the Quiz tab.</p>
     <div class="jump" id="jump"></div>
     <div id="learn-root"></div>
+  </div>
+
+  <div id="view-quiz" hidden>
+    <div class="qz-setup">
+      <label for="qz-scope">Questions from</label>
+      <select id="qz-scope">
+        <option value="solved">Problems I've ticked</option>
+        <option value="all">Every problem, mixed</option>
+      </select>
+      <button id="qz-start" class="qz-primary">Start</button>
+    </div>
+    <div class="qz-card" id="qz-card"><p class="qz-empty">Pick a set and press Start. You get up to 10 questions, shuffled, and the answer order changes every time.</p></div>
   </div>
 
   <footer>Ticks are saved in this browser only. Problem names link to LeetCode.</footer>
@@ -160,6 +199,7 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
 <script src="learn-c.js"></script>
 <script src="learn-d.js"></script>
 <script src="learn-e.js"></script>
+<script src="learn-f.js"></script>
 <script>
 const P=[
  {part:"Before you start"},
@@ -169,38 +209,38 @@ const P=[
  {n:"01",t:"Arrays, strings, hashing and prefix sums",w:"Warm-ups and OA filters. Trade memory for speed.",i:[
   [1,"Two Sum","two-sum","hot","Hash map: look up the complement"],[49,"Group Anagrams","group-anagrams","hot","Hash map with a canonical key"],[53,"Maximum Subarray","maximum-subarray",,"Kadane's algorithm"],[128,"Longest Consecutive Sequence","longest-consecutive-sequence",,"Hash set, count only from run starts"],[169,"Majority Element","majority-element",,"Boyer-Moore voting"],[238,"Product of Array Except Self","product-of-array-except-self",,"Prefix and suffix products"],[560,"Subarray Sum Equals K","subarray-sum-equals-k",,"Prefix sum + hash map (count)"],[525,"Contiguous Array","contiguous-array",,"Transform 0 to −1; prefix sum + first index (longest)"],[974,"Subarray Sums Divisible by K","subarray-sums-divisible-by-k",,"Prefix sums modulo k"],[3026,"Maximum Good Subarray Sum","maximum-good-subarray-sum",,"Prefix sum + best start per value · Follow-up: return the indices"],[1094,"Car Pooling","car-pooling",,"Difference array"],[41,"First Missing Positive","first-missing-positive",,"Cyclic sort: the array as its own hash table"],[31,"Next Permutation","next-permutation",,"Rightmost drop, swap, reverse the tail"],[912,"Sort an Array","sort-an-array",,"Merge sort yourself (and counting inversions)"],[8,"String to Integer (atoi)","string-to-integer-atoi",,"Edge cases and overflow, listed before coding"]]},
  {n:"02",t:"Two pointers and sliding window",w:"Keep an invariant while scanning once.",i:[
-  [3,"Longest Substring Without Repeating Characters","longest-substring-without-repeating-characters",,"Variable window: longest valid"],[76,"Minimum Window Substring","minimum-window-substring",,"Variable window: shortest valid, need-counts"],[567,"Permutation in String","permutation-in-string",,"Fixed window + letter counts"],[438,"Find All Anagrams in a String","find-all-anagrams-in-a-string",,"Fixed window, collect every match"],[424,"Longest Repeating Character Replacement","longest-repeating-character-replacement",,"Valid while size − top count ≤ k"],[209,"Minimum Size Subarray Sum","minimum-size-subarray-sum","next","Variable window: shortest with sum ≥ target"],[930,"Binary Subarrays With Sum","binary-subarrays-with-sum",,"Exactly K = atMost(K) − atMost(K − 1)"],[167,"Two Sum II","two-sum-ii-input-array-is-sorted",,"Opposite pointers on a sorted array"],[15,"3Sum","3sum",,"Sort, fix one, two pointers, skip duplicates"],[18,"4Sum","4sum",,"k-Sum: extra loops around two pointers"],[11,"Container With Most Water","container-with-most-water",,"Greedy pointers: move the shorter wall"],[75,"Sort Colors","sort-colors",,"Dutch national flag (three pointers)"],[42,"Trapping Rain Water","trapping-rain-water",,"Two pointers with running maxima"]]},
+  [3,"Longest Substring Without Repeating Characters","longest-substring-without-repeating-characters",,"Variable window: longest valid"],[76,"Minimum Window Substring","minimum-window-substring",,"Variable window: shortest valid, need-counts"],[567,"Permutation in String","permutation-in-string",,"Fixed window + letter counts"],[438,"Find All Anagrams in a String","find-all-anagrams-in-a-string",,"Fixed window, collect every match"],[424,"Longest Repeating Character Replacement","longest-repeating-character-replacement",,"Valid while size − top count ≤ k"],[209,"Minimum Size Subarray Sum","minimum-size-subarray-sum","next","Variable window: shortest with sum ≥ target"],[930,"Binary Subarrays With Sum","binary-subarrays-with-sum",,"Exactly K = atMost(K) − atMost(K − 1)"],[167,"Two Sum II","two-sum-ii-input-array-is-sorted",,"Opposite pointers on a sorted array"],[15,"3Sum","3sum",,"Sort, fix one, two pointers, skip duplicates"],[18,"4Sum","4sum",,"k-Sum: extra loops around two pointers"],[11,"Container With Most Water","container-with-most-water",,"Greedy pointers: move the shorter wall"],[75,"Sort Colors","sort-colors",,"Dutch national flag (three pointers)"],[42,"Trapping Rain Water","trapping-rain-water",,"Two pointers with running maxima"],[986,"Interval List Intersections","interval-list-intersections",,"Two pointers across two sorted lists"]]},
  {n:"03",t:"Stacks, queues and monotonic structures",w:"Most-recent-first, nesting, and next-greater questions.",i:[
   [20,"Valid Parentheses","valid-parentheses",,"Stack matching"],[155,"Min Stack","min-stack",,"Stack that stores the min so far"],[232,"Implement Queue using Stacks","implement-queue-using-stacks",,"Two stacks, amortized O(1)"],[735,"Asteroid Collision","asteroid-collision",,"Stack simulation"],[394,"Decode String","decode-string",,"Stack for nesting"],[227,"Basic Calculator II","basic-calculator-ii",,"Stack for operator precedence"],[739,"Daily Temperatures","daily-temperatures",,"Monotonic stack: next greater"],[402,"Remove K Digits","remove-k-digits",,"Monotonic stack greedy"],[84,"Largest Rectangle in Histogram","largest-rectangle-in-histogram",,"Monotonic stack: walls on both sides"],[907,"Sum of Subarray Minimums","sum-of-subarray-minimums",,"Contribution technique"],[239,"Sliding Window Maximum","sliding-window-maximum",,"Monotonic deque"]]},
  {n:"04",t:"Linked lists",w:"Pointer surgery. Draw the arrows before you code.",i:[
   [206,"Reverse Linked List","reverse-linked-list",,"Pointer reversal"],[21,"Merge Two Sorted Lists","merge-two-sorted-lists",,"Dummy node + merge"],[19,"Remove Nth Node From End of List","remove-nth-node-from-end-of-list",,"Two pointers with a gap of n"],[141,"Linked List Cycle","linked-list-cycle",,"Floyd: fast and slow"],[142,"Linked List Cycle II","linked-list-cycle-ii",,"Floyd phase 2: the cycle's start"],[287,"Find the Duplicate Number","find-the-duplicate-number",,"Index → value as a linked list"],[2,"Add Two Numbers","add-two-numbers",,"Digit by digit with a carry"],[143,"Reorder List","reorder-list",,"Compose: middle + reverse + merge"],[25,"Reverse Nodes in k-Group","reverse-nodes-in-k-group",,"Reverse in blocks and reconnect"]]},
  {n:"05",t:"Binary search",w:"Throw away half the search space with every check.",i:[
-  [704,"Binary Search","binary-search",,"The exact-match template"],[34,"Find First and Last Position of Element in Sorted Array","find-first-and-last-position-of-element-in-sorted-array",,"Lower bound (boundary search)"],[33,"Search in Rotated Sorted Array","search-in-rotated-sorted-array",,"Find the sorted half"],[153,"Find Minimum in Rotated Sorted Array","find-minimum-in-rotated-sorted-array",,"Compare mid with the right end"],[162,"Find Peak Element","find-peak-element",,"Binary search by slope, not sortedness"],[240,"Search a 2D Matrix II","search-a-2d-matrix-ii",,"Staircase search from a corner"],[875,"Koko Eating Bananas","koko-eating-bananas",,"Binary search on the answer"],[1011,"Capacity To Ship Packages Within D Days","capacity-to-ship-packages-within-d-days",,"Answer-space search + greedy check"],[1482,"Minimum Number of Days to Make m Bouquets","minimum-number-of-days-to-make-m-bouquets",,"Answer-space search on days"]]},
+  [704,"Binary Search","binary-search",,"The exact-match template"],[34,"Find First and Last Position of Element in Sorted Array","find-first-and-last-position-of-element-in-sorted-array",,"Lower bound (boundary search)"],[33,"Search in Rotated Sorted Array","search-in-rotated-sorted-array",,"Find the sorted half"],[153,"Find Minimum in Rotated Sorted Array","find-minimum-in-rotated-sorted-array",,"Compare mid with the right end"],[162,"Find Peak Element","find-peak-element",,"Binary search by slope, not sortedness"],[240,"Search a 2D Matrix II","search-a-2d-matrix-ii",,"Staircase search from a corner"],[875,"Koko Eating Bananas","koko-eating-bananas",,"Binary search on the answer"],[1011,"Capacity To Ship Packages Within D Days","capacity-to-ship-packages-within-d-days",,"Answer-space search + greedy check"],[1482,"Minimum Number of Days to Make m Bouquets","minimum-number-of-days-to-make-m-bouquets",,"Answer-space search on days"],[1552,"Magnetic Force Between Two Balls","magnetic-force-between-two-balls",,"Maximise the minimum (round mid up)"],[528,"Random Pick with Weight","random-pick-with-weight",,"Prefix sums + binary search for weighted random"]]},
  {n:"06",t:"Trees and BST",w:"Recursion fluency: decide what each call returns.",i:[
-  [104,"Maximum Depth of Binary Tree","maximum-depth-of-binary-tree",,"Ask the children, combine"],[102,"Binary Tree Level Order Traversal","binary-tree-level-order-traversal",,"BFS one level at a time"],[543,"Diameter of Binary Tree","diameter-of-binary-tree",,"Return height, record the best"],[124,"Binary Tree Maximum Path Sum","binary-tree-maximum-path-sum",,"Same, dropping negative branches"],[236,"Lowest Common Ancestor of a Binary Tree","lowest-common-ancestor-of-a-binary-tree",,"Pass what you found upward"],[863,"All Nodes Distance K in Binary Tree","all-nodes-distance-k-in-binary-tree",,"Distance passed up the recursion · Try it without a parent map"],[98,"Validate Binary Search Tree","validate-binary-search-tree",,"Pass down an allowed range"],[230,"Kth Smallest Element in a BST","kth-smallest-element-in-a-bst",,"Iterative inorder = sorted order"],[450,"Delete Node in a BST","delete-node-in-a-bst",,"Replace with the inorder successor"],[105,"Construct Binary Tree from Preorder and Inorder Traversal","construct-binary-tree-from-preorder-and-inorder-traversal",,"Preorder gives roots, inorder gives sides"],[437,"Path Sum III","path-sum-iii",,"Prefix sums on a path + backtracking"],[297,"Serialize and Deserialize Binary Tree","serialize-and-deserialize-binary-tree",,"Preorder with null markers"]]},
+  [104,"Maximum Depth of Binary Tree","maximum-depth-of-binary-tree",,"Ask the children, combine"],[102,"Binary Tree Level Order Traversal","binary-tree-level-order-traversal",,"BFS one level at a time"],[543,"Diameter of Binary Tree","diameter-of-binary-tree",,"Return height, record the best"],[124,"Binary Tree Maximum Path Sum","binary-tree-maximum-path-sum",,"Same, dropping negative branches"],[236,"Lowest Common Ancestor of a Binary Tree","lowest-common-ancestor-of-a-binary-tree",,"Pass what you found upward"],[863,"All Nodes Distance K in Binary Tree","all-nodes-distance-k-in-binary-tree",,"Distance passed up the recursion · Try it without a parent map"],[98,"Validate Binary Search Tree","validate-binary-search-tree",,"Pass down an allowed range"],[230,"Kth Smallest Element in a BST","kth-smallest-element-in-a-bst",,"Iterative inorder = sorted order"],[450,"Delete Node in a BST","delete-node-in-a-bst",,"Replace with the inorder successor"],[105,"Construct Binary Tree from Preorder and Inorder Traversal","construct-binary-tree-from-preorder-and-inorder-traversal",,"Preorder gives roots, inorder gives sides"],[437,"Path Sum III","path-sum-iii",,"Prefix sums on a path + backtracking"],[297,"Serialize and Deserialize Binary Tree","serialize-and-deserialize-binary-tree",,"Preorder with null markers"],[987,"Vertical Order Traversal of a Binary Tree","vertical-order-traversal-of-a-binary-tree",,"Coordinates + sort (top, bottom and side views)"]]},
  {n:"07",t:"Heaps, intervals and greedy",w:"Partial order, streams, scheduling, and proving a greedy choice.",i:[
   [215,"Kth Largest Element in an Array","kth-largest-element-in-an-array",,"Size-k heap or Quickselect"],[347,"Top K Frequent Elements","top-k-frequent-elements","hot","Count + size-k heap · Follow-up: streaming input"],[23,"Merge k Sorted Lists","merge-k-sorted-lists",,"K-way merge with a heap"],[295,"Find Median from Data Stream","find-median-from-data-stream",,"Two heaps"],[767,"Reorganize String","reorganize-string",,"Max-heap greedy with a cooldown"],[621,"Task Scheduler","task-scheduler",,"Count the frame of the top task"],[1834,"Single-Threaded CPU","single-threaded-cpu",,"Event simulation with a heap"],[1642,"Furthest Building You Can Reach","furthest-building-you-can-reach",,"Regret greedy: swap the worst choice later"],[56,"Merge Intervals","merge-intervals","hot","Sort by start, then merge"],[253,"Meeting Rooms II","meeting-rooms-ii","prem","Min-heap of end times"],[435,"Non-overlapping Intervals","non-overlapping-intervals",,"Sort by end to keep the most"],[646,"Maximum Length of Pair Chain","maximum-length-of-pair-chain",,"Same greedy on chains"],[55,"Jump Game","jump-game",,"Greedy furthest reach"],[45,"Jump Game II","jump-game-ii",,"Greedy BFS layers"],[134,"Gas Station","gas-station",,"Restart where the tank fails"],[135,"Candy","candy",,"Two one-sided passes"],[179,"Largest Number","largest-number",,"Custom sort order (exchange argument)"]]},
  {n:"08",t:"Matrices",w:"2D traversal and in-place tricks.",i:[
-  [54,"Spiral Matrix","spiral-matrix",,"Shrinking boundaries"],[48,"Rotate Image","rotate-image",,"Transpose + reverse"],[73,"Set Matrix Zeroes","set-matrix-zeroes",,"First row and column as markers"],[304,"Range Sum Query 2D - Immutable","range-sum-query-2d-immutable",,"2D prefix sums"]]},
+  [54,"Spiral Matrix","spiral-matrix",,"Shrinking boundaries"],[48,"Rotate Image","rotate-image",,"Transpose + reverse"],[73,"Set Matrix Zeroes","set-matrix-zeroes",,"First row and column as markers"],[304,"Range Sum Query 2D - Immutable","range-sum-query-2d-immutable",,"2D prefix sums"],[289,"Game of Life","game-of-life",,"Two states packed into one cell"]]},
  {n:"09",t:"Graphs I: traversal and modelling",w:"Turn the story into nodes, edges and state, then pick the traversal.",i:[
-  [200,"Number of Islands","number-of-islands",,"Flood fill"],[994,"Rotting Oranges","rotting-oranges",,"Multi-source BFS"],[133,"Clone Graph","clone-graph",,"Copy map doubles as visited"],[417,"Pacific Atlantic Water Flow","pacific-atlantic-water-flow",,"Search backwards from the edges"],[127,"Word Ladder","word-ladder",,"Implicit graph BFS"],[785,"Is Graph Bipartite?","is-graph-bipartite",,"Two-colouring"],[1293,"Shortest Path in a Grid with Obstacles Elimination","shortest-path-in-a-grid-with-obstacles-elimination",,"BFS over (cell, state)"],[207,"Course Schedule","course-schedule","hot","Kahn's topological sort"],[210,"Course Schedule II","course-schedule-ii","hot","Topological order"],[2050,"Parallel Courses III","parallel-courses-iii",,"Topological sort + DP of finish times"],[269,"Alien Dictionary","alien-dictionary","prem","Derive edges, then topological sort"]]},
+  [200,"Number of Islands","number-of-islands",,"Flood fill"],[994,"Rotting Oranges","rotting-oranges",,"Multi-source BFS"],[133,"Clone Graph","clone-graph",,"Copy map doubles as visited"],[417,"Pacific Atlantic Water Flow","pacific-atlantic-water-flow",,"Search backwards from the edges"],[127,"Word Ladder","word-ladder",,"Implicit graph BFS"],[785,"Is Graph Bipartite?","is-graph-bipartite",,"Two-colouring"],[1293,"Shortest Path in a Grid with Obstacles Elimination","shortest-path-in-a-grid-with-obstacles-elimination",,"BFS over (cell, state)"],[207,"Course Schedule","course-schedule","hot","Kahn's topological sort"],[210,"Course Schedule II","course-schedule-ii","hot","Topological order"],[2050,"Parallel Courses III","parallel-courses-iii",,"Topological sort + DP of finish times"],[269,"Alien Dictionary","alien-dictionary","prem","Derive edges, then topological sort"],[802,"Find Eventual Safe States","find-eventual-safe-states",,"DFS three-colour cycle detection"]]},
  {n:"10",t:"Graphs II: weighted paths and connectivity",w:"Weights, limits, groups and spanning trees.",i:[
-  [743,"Network Delay Time","network-delay-time",,"Dijkstra"],[787,"Cheapest Flights Within K Stops","cheapest-flights-within-k-stops",,"Bellman-Ford by rounds"],[1631,"Path With Minimum Effort","path-with-minimum-effort",,"Dijkstra with max instead of sum"],[547,"Number of Provinces","number-of-provinces",,"Union-find groups"],[721,"Accounts Merge","accounts-merge",,"Union-find on keys"],[684,"Redundant Connection","redundant-connection",,"Union-find cycle detection"],[1584,"Min Cost to Connect All Points","min-cost-to-connect-all-points",,"Minimum spanning tree (Prim)"]]},
- {n:"11",t:"Design a data structure",w:"The bridge from DSA to LLD. Write the interface first.",i:[
-  [146,"LRU Cache","lru-cache","hot","Hash map + doubly linked list · Most asked problem in recent reports"],[460,"LFU Cache","lfu-cache",,"Frequency buckets"],[359,"Logger Rate Limiter","logger-rate-limiter","hot prem","Last-seen time per key"],[362,"Design Hit Counter","design-hit-counter","prem","Queue of timestamps"],[380,"Insert Delete GetRandom O(1)","insert-delete-getrandom-o1",,"List + index map, swap-delete"],[706,"Design HashMap","design-hashmap",,"Buckets and chaining"],[981,"Time Based Key-Value Store","time-based-key-value-store",,"Dictionary of lists + boundary search"],[355,"Design Twitter","design-twitter",,"Object design + heap merge of feeds"]]},
+  [743,"Network Delay Time","network-delay-time",,"Dijkstra"],[787,"Cheapest Flights Within K Stops","cheapest-flights-within-k-stops",,"Bellman-Ford by rounds"],[1631,"Path With Minimum Effort","path-with-minimum-effort",,"Dijkstra with max instead of sum"],[547,"Number of Provinces","number-of-provinces",,"Union-find groups"],[721,"Accounts Merge","accounts-merge",,"Union-find on keys"],[684,"Redundant Connection","redundant-connection",,"Union-find cycle detection"],[1584,"Min Cost to Connect All Points","min-cost-to-connect-all-points",,"Minimum spanning tree (Prim)"],[399,"Evaluate Division","evaluate-division",,"Weighted edges: multiply along the path"]]},
+ {n:"11",t:"Design: data structures, iterators, concurrency",w:"The bridge from DSA to LLD. Write the interface first.",i:[
+  [146,"LRU Cache","lru-cache","hot","Hash map + doubly linked list · Most asked problem in recent reports"],[460,"LFU Cache","lfu-cache",,"Frequency buckets"],[359,"Logger Rate Limiter","logger-rate-limiter","hot prem","Last-seen time per key"],[362,"Design Hit Counter","design-hit-counter","prem","Queue of timestamps"],[380,"Insert Delete GetRandom O(1)","insert-delete-getrandom-o1",,"List + index map, swap-delete"],[706,"Design HashMap","design-hashmap",,"Buckets and chaining"],[981,"Time Based Key-Value Store","time-based-key-value-store",,"Dictionary of lists + boundary search"],[355,"Design Twitter","design-twitter",,"Object design + heap merge of feeds"],[173,"Binary Search Tree Iterator","binary-search-tree-iterator",,"Iterator pattern: a paused traversal"],[1114,"Print in Order","print-in-order",,"Concurrency: signalling between threads"]]},
  {n:"12",t:"Dynamic programming I: 1D and knapsack",w:"State, transition, base case, then optimise space.",i:[
-  [198,"House Robber","house-robber",,"1D DP · Go recursion → memo → table → O(1) space"],[213,"House Robber II","house-robber-ii",,"Break the circle into two lines"],[322,"Coin Change","coin-change",,"Unbounded knapsack (minimum)"],[518,"Coin Change II","coin-change-ii",,"Count combinations: coin loop outside"],[416,"Partition Equal Subset Sum","partition-equal-subset-sum",,"0/1 knapsack: loop sums downward"],[91,"Decode Ways","decode-ways",,"1D DP with conditions"],[152,"Maximum Product Subarray","maximum-product-subarray",,"Track both max and min"],[139,"Word Break","word-break",,"DP over split points"],[300,"Longest Increasing Subsequence","longest-increasing-subsequence",,"O(n²) DP, then patience tails"]]},
+  [198,"House Robber","house-robber",,"1D DP · Go recursion → memo → table → O(1) space"],[213,"House Robber II","house-robber-ii",,"Break the circle into two lines"],[322,"Coin Change","coin-change",,"Unbounded knapsack (minimum)"],[518,"Coin Change II","coin-change-ii",,"Count combinations: coin loop outside"],[416,"Partition Equal Subset Sum","partition-equal-subset-sum",,"0/1 knapsack: loop sums downward"],[91,"Decode Ways","decode-ways",,"1D DP with conditions"],[152,"Maximum Product Subarray","maximum-product-subarray",,"Track both max and min"],[139,"Word Break","word-break",,"DP over split points"],[300,"Longest Increasing Subsequence","longest-increasing-subsequence",,"O(n²) DP, then patience tails"],[1235,"Maximum Profit in Job Scheduling","maximum-profit-in-job-scheduling",,"Weighted interval DP + binary search"]]},
  {n:"13",t:"Dynamic programming II: grids and strings",w:"Two indexes, one table.",i:[
-  [62,"Unique Paths","unique-paths",,"Grid DP"],[329,"Longest Increasing Path in a Matrix","longest-increasing-path-in-a-matrix",,"Memoised DFS on a DAG"],[1143,"Longest Common Subsequence","longest-common-subsequence",,"Two-string DP grid"],[72,"Edit Distance","edit-distance",,"Two-string DP with three edits"],[5,"Longest Palindromic Substring","longest-palindromic-substring",,"Expand around centres"]]},
+  [62,"Unique Paths","unique-paths",,"Grid DP"],[329,"Longest Increasing Path in a Matrix","longest-increasing-path-in-a-matrix",,"Memoised DFS on a DAG"],[1143,"Longest Common Subsequence","longest-common-subsequence",,"Two-string DP grid"],[72,"Edit Distance","edit-distance",,"Two-string DP with three edits"],[5,"Longest Palindromic Substring","longest-palindromic-substring",,"Expand around centres"],[718,"Maximum Length of Repeated Subarray","maximum-length-of-repeated-subarray",,"Substring DP: reset to 0 on a mismatch"]]},
  {n:"14",t:"Dynamic programming III: state machines and trees",w:"When one number per index isn't enough.",i:[
   [123,"Best Time to Buy and Sell Stock III","best-time-to-buy-and-sell-stock-iii",,"State machine, two transactions"],[188,"Best Time to Buy and Sell Stock IV","best-time-to-buy-and-sell-stock-iv",,"State machine, k transactions"],[983,"Minimum Cost For Tickets","minimum-cost-for-tickets",,"Look back by pass length"],[337,"House Robber III","house-robber-iii",,"Tree DP: (rob, skip) pair"],[968,"Binary Tree Cameras","binary-tree-cameras",,"Tree DP with three states"]]},
  {n:"15",t:"Backtracking and tries",w:"Choose, explore, undo. Prune early.",i:[
-  [78,"Subsets","subsets",,"Take or skip"],[90,"Subsets II","subsets-ii",,"Skip equal siblings"],[46,"Permutations","permutations",,"Choose unused, then undo"],[39,"Combination Sum","combination-sum",,"Reuse + sort-and-break pruning"],[79,"Word Search","word-search",,"Grid backtracking with undo"],[51,"N-Queens","n-queens",,"Constraint sets for pruning"],[208,"Implement Trie (Prefix Tree)","implement-trie-prefix-tree",,"Trie"],[212,"Word Search II","word-search-ii",,"Trie + grid backtracking"]]},
+  [78,"Subsets","subsets",,"Take or skip"],[90,"Subsets II","subsets-ii",,"Skip equal siblings"],[46,"Permutations","permutations",,"Choose unused, then undo"],[39,"Combination Sum","combination-sum",,"Reuse + sort-and-break pruning"],[79,"Word Search","word-search",,"Grid backtracking with undo"],[51,"N-Queens","n-queens",,"Constraint sets for pruning"],[22,"Generate Parentheses","generate-parentheses",,"Build only valid prefixes"],[131,"Palindrome Partitioning","palindrome-partitioning",,"Choose where to cut next"],[208,"Implement Trie (Prefix Tree)","implement-trie-prefix-tree",,"Trie"],[212,"Word Search II","word-search-ii",,"Trie + grid backtracking"]]},
  {n:"16",t:"Bits and math",w:"Small tricks that make some problems one line.",i:[
   [136,"Single Number","single-number",,"XOR cancels pairs"],[191,"Number of 1 Bits","number-of-1-bits",,"n & (n − 1) drops the lowest bit"],[338,"Counting Bits","counting-bits",,"DP over bits"],[204,"Count Primes","count-primes",,"Sieve of Eratosthenes"],[50,"Pow(x, n)","powx-n",,"Fast exponentiation"],[1071,"Greatest Common Divisor of Strings","greatest-common-divisor-of-strings",,"Euclid's GCD"]]},
  {part:"Stretch: after the core, toward SDE2"},
  {n:"S",t:"Stretch algorithms",w:"Rarer at SDE1. Start these only once the core patterns feel automatic. Notes only, no lessons yet.",stretch:true,i:[
-  [4,"Median of Two Sorted Arrays","median-of-two-sorted-arrays",,"Binary search on a partition"],[312,"Burst Balloons","burst-balloons",,"Interval DP: pick the LAST balloon"],[486,"Predict the Winner","predict-the-winner",,"Game DP: my score minus yours"],[847,"Shortest Path Visiting All Nodes","shortest-path-visiting-all-nodes",,"BFS over (node, visited bitmask)"],[2290,"Minimum Obstacle Removal to Reach Corner","minimum-obstacle-removal-to-reach-corner",,"0-1 BFS with a deque"],[1192,"Critical Connections in a Network","critical-connections-in-a-network",,"Tarjan's bridges (discovery and low times)"],[1334,"Find the City With the Smallest Number of Neighbors at a Threshold Distance","find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance",,"Floyd-Warshall all-pairs"],[307,"Range Sum Query - Mutable","range-sum-query-mutable",,"Fenwick or segment tree"],[28,"Find the Index of the First Occurrence in a String","find-the-index-of-the-first-occurrence-in-a-string",,"KMP prefix function"],[260,"Single Number III","single-number-iii",,"Split by the lowest set bit"],[421,"Maximum XOR of Two Numbers in an Array","maximum-xor-of-two-numbers-in-an-array",,"Bitwise trie"]]},
+  [4,"Median of Two Sorted Arrays","median-of-two-sorted-arrays",,"Binary search on a partition"],[312,"Burst Balloons","burst-balloons",,"Interval DP: pick the LAST balloon"],[486,"Predict the Winner","predict-the-winner",,"Game DP: my score minus yours"],[847,"Shortest Path Visiting All Nodes","shortest-path-visiting-all-nodes",,"BFS over (node, visited bitmask)"],[2290,"Minimum Obstacle Removal to Reach Corner","minimum-obstacle-removal-to-reach-corner",,"0-1 BFS with a deque"],[1192,"Critical Connections in a Network","critical-connections-in-a-network",,"Tarjan's bridges (discovery and low times)"],[1334,"Find the City With the Smallest Number of Neighbors at a Threshold Distance","find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance",,"Floyd-Warshall all-pairs"],[307,"Range Sum Query - Mutable","range-sum-query-mutable",,"Fenwick or segment tree"],[28,"Find the Index of the First Occurrence in a String","find-the-index-of-the-first-occurrence-in-a-string",,"KMP prefix function"],[260,"Single Number III","single-number-iii",,"Split by the lowest set bit"],[421,"Maximum XOR of Two Numbers in an Array","maximum-xor-of-two-numbers-in-an-array",,"Bitwise trie"],[218,"The Skyline Problem","the-skyline-problem",,"Sweep line + max-heap with lazy deletion"]]},
  {part:"Parallel tracks, a little every week"},
  {n:"LLD",t:"One 90-minute build a week",w:"Make it run, then add one new requirement yourself and refactor.",i:[
   [,"Parking lot"],[,"Cache with pluggable eviction (strategy pattern)"],[,"Task manager like JIRA"],[,"Splitwise"],[,"BookMyShow"],[,"Rate limiter"],[,"Chess or snake game"],[,"Extensible file search"]]},
@@ -239,7 +279,7 @@ P.forEach(s=>{
     cb.checked=(id in done)?!!done[id]:DEFAULT_DONE.has(id); li.classList.toggle("done",cb.checked);
     cb.addEventListener("change",()=>{done[id]=cb.checked;li.classList.toggle("done",cb.checked);try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}update()});
     li.querySelector("a")?.addEventListener("click",e=>e.stopPropagation());
-    const rec={li,cb,hot:tags.includes("hot"),key:isKey,problem:!!num,stretch:!!s.stretch}; s.items.push(rec); all.push(rec); ul.appendChild(li);
+    const rec={li,cb,num,hot:tags.includes("hot"),key:isKey,problem:!!num,stretch:!!s.stretch}; s.items.push(rec); all.push(rec); ul.appendChild(li);
   });
   root.appendChild(sec);
 });
@@ -282,13 +322,11 @@ P.forEach(s=>{
     art.className="card"+(c.key?" is-key":"");art.id="p"+num;
     const idea=c.idea.split("\n").map(p=>`<p>${esc(p)}</p>`).join("");
     const code=esc(c.code).split("\n").map(line=>{const m=line.match(/^(.*?)(\s#\s.*|^\s*#\s.*)$/);return m?`${m[1]}<span class="cm">${m[2]}</span>`:line}).join("\n");
-    const quiz=c.quiz.map((q,qi)=>`<div class="q" data-a="${q[2]}"><p>${qi+1}. ${esc(q[0])}</p><div class="opts">${q[1].map((o,oi)=>`<button data-i="${oi}">${esc(o)}</button>`).join("")}</div><p class="fb" hidden><b></b> ${esc(q[3])}</p></div>`).join("");
     art.innerHTML=`<div class="ch"><span class="lc">${num}</span><h4>${name}</h4>${c.key?'<span class="chip key">Key</span>':""}</div>
       ${c.key&&c.unlocks?`<p class="unlocks"><b>Unlocks:</b> ${esc(c.unlocks)}</p>`:""}
       <div class="label">Think it through</div><div class="idea">${idea}</div>
       <details><summary>Show Python solution</summary><pre><code>${code}</code></pre><div class="cx">${esc(c.time)}</div></details>
-      <div class="label">Quiz</div><div class="quiz">${quiz}</div>
-      <button class="back" data-back="${num}">Back to checklist</button>`;
+      <div class="card-actions"><button class="quiz-one" data-quiz="${num}">Quiz me on this</button><button class="back" data-back="${num}">Back to checklist</button></div>`;
     sec.appendChild(art);
   });
   lroot.appendChild(sec);
@@ -298,6 +336,8 @@ lroot.addEventListener("click",e=>{
   if(b){const q=b.closest(".q");const a=+q.dataset.a;const pick=+b.dataset.i;
     q.querySelectorAll(".opts button").forEach((x,i)=>{x.disabled=true;if(i===a)x.classList.add("right");else if(i===pick)x.classList.add("wrong")});
     const fb=q.querySelector(".fb");fb.querySelector("b").textContent=pick===a?"Right.":"Not quite.";fb.hidden=false;return}
+  const qo=e.target.closest("[data-quiz]");
+  if(qo){show("quiz");window.scrollTo(0,0);startQuiz("one:"+qo.dataset.quiz);return}
   const back=e.target.closest("[data-back]");
   if(back){show("checklist");const r=document.querySelector(`#c-${back.dataset.back}`);r?.closest("li")?.scrollIntoView({block:"center"})}
 });
@@ -307,18 +347,78 @@ root.addEventListener("click",e=>{
 });
 
 function show(view){
-  const learn=view==="learn";
-  document.getElementById("view-learn").hidden=!learn;
-  document.getElementById("view-checklist").hidden=learn;
-  document.getElementById("filters").hidden=learn;
-  document.getElementById("tab-learn").setAttribute("aria-current",learn?"page":"false");
-  document.getElementById("tab-checklist").setAttribute("aria-current",learn?"false":"page");
+  ["checklist","learn","quiz"].forEach(v=>{
+    document.getElementById("view-"+v).hidden=v!==view;
+    document.getElementById("tab-"+v).setAttribute("aria-current",v===view?"page":"false");
+  });
+  document.getElementById("filters").hidden=view!=="checklist";
   if(location.hash!=="#"+view){try{history.replaceState(null,"","#"+view)}catch(e){}}
 }
-document.getElementById("tab-learn").addEventListener("click",e=>{e.preventDefault();show("learn");window.scrollTo(0,0)});
-document.getElementById("tab-checklist").addEventListener("click",e=>{e.preventDefault();show("checklist");window.scrollTo(0,0)});
-window.addEventListener("hashchange",()=>show(location.hash==="#learn"?"learn":"checklist"));
-show(location.hash==="#learn"?"learn":"checklist");
+const viewFromHash=()=>["learn","quiz"].includes(location.hash.slice(1))?location.hash.slice(1):"checklist";
+["checklist","learn","quiz"].forEach(v=>document.getElementById("tab-"+v).addEventListener("click",e=>{e.preventDefault();show(v);window.scrollTo(0,0)}));
+window.addEventListener("hashchange",()=>show(viewFromHash()));
+
+/* Quiz view */
+const INFO={};
+P.forEach(s=>{if(!s.i)return;s.i.forEach(it=>{if(it[0]&&L[it[0]])INFO[it[0]]={name:it[1],block:s.n}})});
+const scopeSel=document.getElementById("qz-scope");
+P.forEach(s=>{
+  if(!s.i||s.stretch||!s.i.some(it=>it[0]&&L[it[0]]))return;
+  const o=document.createElement("option");o.value="b:"+s.n;o.textContent=s.n+" · "+s.t;scopeSel.appendChild(o);
+});
+const qcard=document.getElementById("qz-card");
+let deck=[],qpos=0,score=0,missed=[],scope="solved";
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function startQuiz(sc){
+  scope=sc;
+  let nums;
+  if(sc.startsWith("one:"))nums=[sc.slice(4)];
+  else if(sc==="solved")nums=all.filter(r=>r.problem&&r.cb.checked&&L[r.num]).map(r=>String(r.num));
+  else if(sc==="all")nums=Object.keys(INFO);
+  else nums=Object.keys(INFO).filter(n=>INFO[n].block===sc.slice(2));
+  deck=[];nums.forEach(n=>L[n].quiz.forEach(q=>deck.push({num:n,q})));
+  shuffle(deck);if(!sc.startsWith("one:"))deck=deck.slice(0,10);
+  qpos=0;score=0;missed=[];renderQ();
+}
+function renderQ(){
+  if(!deck.length){qcard.innerHTML=`<p class="qz-empty">${scope==="solved"?"Tick a few problems in the checklist first, then quiz yourself on them.":"No questions here yet."}</p>`;return}
+  if(qpos>=deck.length){
+    const pct=Math.round(score/deck.length*100);
+    const msg=pct>=80?"Strong. Move on, and come back to these in a week.":pct>=50?"Getting there. Reread the cards you missed, then try again.":"Reread the Learn cards below, then try again tomorrow.";
+    qcard.innerHTML=`<div class="qz-top"><span>Finished</span><span>${pct}%</span></div><div class="qz-bar"><div style="width:100%"></div></div>
+      <p class="qz-big">${score} / ${deck.length}</p><p class="qz-msg">${msg}</p>
+      ${missed.length?`<div class="label">Review these</div><div class="qz-missed">${missed.map(n=>`<button data-review="${n}"><span class="lc">${n}</span> ${esc(INFO[n].name)}</button>`).join("")}</div>`:""}
+      <div class="qz-actions"><button class="qz-primary" id="qz-again">New set of questions</button></div>`;
+    return;
+  }
+  const {num,q}=deck[qpos];
+  const order=shuffle(q[1].map((t,i)=>i));
+  qcard.innerHTML=`<div class="qz-top"><span>Question ${qpos+1} of ${deck.length}</span><span>Score ${score}</span></div>
+    <div class="qz-bar"><div style="width:${qpos/deck.length*100}%"></div></div>
+    <p class="qz-from"><span class="lc">${num}</span>${esc(INFO[num].name)}</p>
+    <p class="qz-q">${esc(q[0])}</p>
+    <div class="opts">${order.map(i=>`<button data-i="${i}">${esc(q[1][i])}</button>`).join("")}</div>
+    <p class="fb" hidden><b></b> ${esc(q[3])}</p>
+    <div class="qz-actions"><button class="qz-primary" id="qz-next" hidden>${qpos+1<deck.length?"Next question":"See results"}</button></div>`;
+}
+qcard.addEventListener("click",e=>{
+  const b=e.target.closest(".opts button");
+  if(b){
+    if(b.disabled)return;
+    const {num,q}=deck[qpos];const pick=+b.dataset.i;const a=q[2];
+    qcard.querySelectorAll(".opts button").forEach(x=>{x.disabled=true;const i=+x.dataset.i;if(i===a)x.classList.add("right");else if(i===pick)x.classList.add("wrong")});
+    if(pick===a)score++;else if(!missed.includes(num))missed.push(num);
+    const fb=qcard.querySelector(".fb");fb.querySelector("b").textContent=pick===a?"Right.":"Not quite.";fb.hidden=false;
+    const nx=document.getElementById("qz-next");nx.hidden=false;nx.focus({preventScroll:true});return;
+  }
+  if(e.target.closest("#qz-next")){qpos++;renderQ();return}
+  if(e.target.closest("#qz-again")){startQuiz(scope);return}
+  const rv=e.target.closest("[data-review]");
+  if(rv){show("learn");document.getElementById("p"+rv.dataset.review)?.scrollIntoView({block:"start"})}
+});
+document.getElementById("qz-start").addEventListener("click",()=>startQuiz(scopeSel.value));
+
+show(viewFromHash());
 update();
 </script>
 
@@ -328,6 +428,20 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").catch(function () {});
   });
 }
+var installPrompt = null;
+var installBtn = document.getElementById("install-btn");
+window.addEventListener("beforeinstallprompt", function (e) {
+  e.preventDefault();
+  installPrompt = e;
+  installBtn.hidden = false;
+});
+installBtn.addEventListener("click", function () {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  installPrompt = null;
+  installBtn.hidden = true;
+});
+window.addEventListener("appinstalled", function () { installBtn.hidden = true; });
 </script>
 </body>
 </html>

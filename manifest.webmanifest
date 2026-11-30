@@ -1,15 +1,29 @@
 {
+  "id": "/sde1/",
   "name": "SDE1 Prep Checklist",
   "short_name": "SDE1 Prep",
-  "description": "SDE1 interview prep checklist with first-principles lessons, Python solutions and quizzes.",
+  "description": "SDE1 interview prep, technique-first: problems with first-principles lessons, tested Python solutions and quizzes.",
   "start_url": "./index.html#checklist",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
   "background_color": "#f5f7f6",
-  "theme_color": "#1f7a5c",
+  "theme_color": "#0b241d",
+  "categories": ["education", "productivity"],
   "icons": [
+    { "src": "icons/logo.svg", "sizes": "any", "type": "image/svg+xml" },
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
     { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Checklist", "url": "./index.html#checklist", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Learn", "url": "./index.html#learn", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Quiz", "url": "./index.html#quiz", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ],
+  "screenshots": [
+    { "src": "screenshots/desktop.png", "sizes": "1280x800", "type": "image/png", "form_factor": "wide", "label": "Checklist on a laptop" },
+    { "src": "screenshots/phone-quiz.png", "sizes": "420x900", "type": "image/png", "form_factor": "narrow", "label": "Quiz on a phone" }
   ]
 }
